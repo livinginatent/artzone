@@ -1,0 +1,58 @@
+import "server-only";
+import { sanityClient } from "./client";
+import {
+  artistBySlugQuery,
+  artistsQuery,
+  eventsQuery,
+  symposiumsQuery,
+} from "./queries";
+import {
+  sampleArtists,
+  sampleEvents,
+  sampleSymposiums,
+} from "@/lib/sample-content";
+import type { Artist, Event, Symposium } from "@/types/content";
+import type { Locale } from "@/i18n/routing";
+
+function normalizeLocale(locale: string): Locale {
+  return locale === "en" ? "en" : "az";
+}
+
+export async function getArtists(locale: Locale): Promise<Artist[]> {
+  const safeLocale = normalizeLocale(locale);
+
+  if (!sanityClient) return sampleArtists[safeLocale];
+
+  return sanityClient.fetch(artistsQuery, { locale: safeLocale });
+}
+
+export async function getArtistBySlug(
+  slug: string,
+  locale: Locale,
+): Promise<Artist | null> {
+  const safeLocale = normalizeLocale(locale);
+
+  if (!sanityClient) {
+    return (
+      sampleArtists[safeLocale].find((artist) => artist.slug === slug) ?? null
+    );
+  }
+
+  return sanityClient.fetch(artistBySlugQuery, { slug, locale: safeLocale });
+}
+
+export async function getSymposiums(locale: Locale): Promise<Symposium[]> {
+  const safeLocale = normalizeLocale(locale);
+
+  if (!sanityClient) return sampleSymposiums[safeLocale];
+
+  return sanityClient.fetch(symposiumsQuery, { locale: safeLocale });
+}
+
+export async function getEvents(locale: Locale): Promise<Event[]> {
+  const safeLocale = normalizeLocale(locale);
+
+  if (!sanityClient) return sampleEvents[safeLocale];
+
+  return sanityClient.fetch(eventsQuery, { locale: safeLocale });
+}

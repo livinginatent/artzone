@@ -1,0 +1,38 @@
+import Image from "next/image";
+import { Link } from "@/i18n/navigation";
+import type { Artist } from "@/types/content";
+
+type ArtistCardProps = {
+  artist: Artist;
+  cta: string;
+};
+
+export function ArtistCard({ artist, cta }: ArtistCardProps) {
+  return (
+    <article className="group border-t border-line pt-5">
+      <div className="relative mb-5 aspect-[4/5] overflow-hidden bg-surface">
+        {artist.profileImage ? (
+          <Image
+            alt={artist.name}
+            className="object-cover transition duration-500 group-hover:scale-[1.03]"
+            fill
+            sizes="(min-width: 768px) 33vw, 100vw"
+            src={artist.profileImage}
+          />
+        ) : (
+          <div className="h-full w-full bg-[linear-gradient(135deg,#efe4d2,#d9c4a6)]" />
+        )}
+      </div>
+      <h2 className="font-serif text-3xl font-medium">{artist.name}</h2>
+      <p className="mt-3 line-clamp-3 text-sm leading-6 text-muted">
+        {typeof artist.bio === "string" ? artist.bio : ""}
+      </p>
+      <Link
+        className="mt-5 inline-block text-sm font-medium text-accent"
+        href={`/artists/${artist.slug}`}
+      >
+        {cta}
+      </Link>
+    </article>
+  );
+}

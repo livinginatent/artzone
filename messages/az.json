@@ -1,0 +1,52 @@
+{
+  "site": {
+    "name": "ArtZone",
+    "tagline": "Azərbaycanda müasir incəsənət simpoziumları",
+    "description": "ArtZone rəssamları, kuratorları və izləyiciləri Azərbaycanda düşünülmüş incəsənət görüşləri ətrafında birləşdirir."
+  },
+  "nav": {
+    "home": "Ana səhifə",
+    "about": "Haqqımızda",
+    "symposiums": "Simpoziumlar",
+    "events": "Tədbirlər",
+    "artists": "Rəssamlar",
+    "contact": "Əlaqə"
+  },
+  "home": {
+    "eyebrow": "ArtZone, Azərbaycan",
+    "title": "İncəsənətin sakit və diqqətli görüş yeri.",
+    "intro": "ArtZone yerli və beynəlxalq rəssamları Azərbaycanda keçirilən simpoziumlar, sərgilər və açıq studiya günləri vasitəsilə bir araya gətirir.",
+    "primary": "Simpoziumlara bax",
+    "secondary": "Rəssamları kəşf et",
+    "featuredArtists": "Seçilmiş rəssamlar",
+    "recentSymposiums": "Son simpoziumlar"
+  },
+  "about": {
+    "title": "Məqsədimiz",
+    "body": "ArtZone sənətin tələsik təqdimatdan çox müşahidə, dialoq və peşəkar mübadilə tələb etdiyinə inanır. Biz rəssamların Azərbaycan mənzərəsi, tarixi və şəhər həyatından ilham alaraq yeni işlər yaratması üçün şərait qururuq.",
+    "practice": "ArtZone məkanla bağlı araşdırma proqramlarını, rəssam rezidensiyalarını və açıq söhbətləri dəstəkləyir.",
+    "care": "Hər simpozium prosesə, materiala və iş ətrafında toplaşan insanlara diqqətlə qurulur."
+  },
+  "contact": {
+    "title": "Bizimlə əlaqə",
+    "intro": "Simpozium, əməkdaşlıq və media müraciətləri üçün bizə yazın.",
+    "name": "Ad",
+    "email": "E-poçt",
+    "message": "Mesaj",
+    "submit": "Göndər",
+    "details": "Təşkilat məlumatları"
+  },
+  "lists": {
+    "symposiums": "Simpoziumlar",
+    "events": "Tədbirlər",
+    "artists": "Rəssamlar",
+    "viewArtist": "Profilə bax",
+    "viewDetails": "Ətraflı bax",
+    "empty": "Hazırda bu bölmə üçün məzmun əlavə olunmayıb."
+  },
+  "artist": {
+    "bio": "Bioqrafiya",
+    "works": "Əsərlər",
+    "noWorks": "Bu rəssam üçün hələ əsər əlavə olunmayıb."
+  }
+}

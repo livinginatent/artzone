@@ -1,0 +1,52 @@
+{
+  "site": {
+    "name": "ArtZone",
+    "tagline": "Art symposiums in Azerbaijan",
+    "description": "ArtZone gathers artists, curators, and audiences around considered art encounters in Azerbaijan."
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "symposiums": "Symposiums",
+    "events": "Events",
+    "artists": "Artists",
+    "contact": "Contact"
+  },
+  "home": {
+    "eyebrow": "ArtZone, Azerbaijan",
+    "title": "A quiet meeting place for art and attention.",
+    "intro": "ArtZone brings local and international artists together through symposiums, exhibitions, and open studio days across Azerbaijan.",
+    "primary": "View symposiums",
+    "secondary": "Discover artists",
+    "featuredArtists": "Featured artists",
+    "recentSymposiums": "Recent symposiums"
+  },
+  "about": {
+    "title": "Our purpose",
+    "body": "ArtZone believes art needs observation, dialogue, and professional exchange more than hurried presentation. We create conditions for artists to make new work shaped by Azerbaijan's landscape, history, and city life.",
+    "practice": "ArtZone supports research-led programs, artist residencies, and public conversations shaped by place.",
+    "care": "Each symposium is built with care for process, material, and the people who gather around the work."
+  },
+  "contact": {
+    "title": "Contact us",
+    "intro": "Write to us about symposiums, partnerships, and media requests.",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "submit": "Send",
+    "details": "Organization details"
+  },
+  "lists": {
+    "symposiums": "Symposiums",
+    "events": "Events",
+    "artists": "Artists",
+    "viewArtist": "View profile",
+    "viewDetails": "View details",
+    "empty": "No content has been added to this section yet."
+  },
+  "artist": {
+    "bio": "Biography",
+    "works": "Works",
+    "noWorks": "No works have been added for this artist yet."
+  }
+}
