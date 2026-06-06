@@ -1,6 +1,8 @@
+import Image from "next/image";
 import { PortableText } from "@portabletext/react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { ArtistArtworkGrid } from "@/components/features/artist-artwork-grid";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import type { Locale } from "@/i18n/routing";
@@ -32,11 +34,30 @@ export default async function ArtistPage({ params }: ArtistPageProps) {
   return (
     <Container className="py-20 md:py-28">
       <SectionHeading title={artist.name} />
-      <section className="mt-14 grid gap-12 md:grid-cols-[0.8fr_1fr]">
-        <div>
-          <h2 className="mb-4 text-sm uppercase tracking-[0.28em] text-accent">
+
+      <section className="mt-14 overflow-hidden border border-line bg-surface shadow-[0_24px_60px_-40px_rgba(31,27,22,0.35)]">
+        <div className="border-b border-line/70 bg-[linear-gradient(135deg,#fffaf2,#f3eadc)] px-6 py-4 md:px-8">
+          <h2 className="text-sm uppercase tracking-[0.28em] text-accent">
             {t("bio")}
           </h2>
+        </div>
+
+        <div className="grid gap-8 p-6 md:grid-cols-[minmax(0,16rem)_1fr] md:gap-10 md:p-8 lg:grid-cols-[minmax(0,18rem)_1fr] lg:p-10">
+          <div className="relative aspect-[4/5] overflow-hidden border border-line/80 bg-line">
+            {artist.profileImage ? (
+              <Image
+                alt={artist.name}
+                className="object-cover"
+                fill
+                priority
+                sizes="(min-width: 768px) 18rem, 100vw"
+                src={artist.profileImage}
+              />
+            ) : (
+              <div className="h-full w-full bg-[linear-gradient(135deg,#efe4d2,#caa77f_48%,#7f351e)]" />
+            )}
+          </div>
+
           <div className="prose prose-neutral max-w-none leading-8 text-muted">
             {typeof artist.bio === "string" ? (
               <p>{artist.bio}</p>
@@ -45,30 +66,18 @@ export default async function ArtistPage({ params }: ArtistPageProps) {
             )}
           </div>
         </div>
-        <div>
-          <h2 className="mb-4 text-sm uppercase tracking-[0.28em] text-accent">
-            {t("works")}
-          </h2>
-          <div className="grid gap-5">
-            {artworks.length > 0 ? (
-              artworks.map((artwork) => (
-                <article className="border-t border-line pt-5" key={artwork.title}>
-                  <h3 className="font-serif text-3xl font-medium">
-                    {artwork.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-muted">
-                    {artwork.medium}, {artwork.year}
-                  </p>
-                </article>
-              ))
-            ) : (
-              <p className="border-t border-line pt-5 text-muted">
-                {t("noWorks")}
-              </p>
-            )}
-          </div>
-        </div>
       </section>
+
+      <ArtistArtworkGrid
+        artworks={artworks}
+        closeLabel={t("closeLightbox")}
+        emptyMessage={t("noWorks")}
+        heading={t("works")}
+        nextLabel={t("nextArtwork")}
+        previousLabel={t("previousArtwork")}
+        viewLabel={t("viewArtwork")}
+        worksLabel={t("worksCount", { count: artworks.length })}
+      />
     </Container>
   );
 }

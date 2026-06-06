@@ -4,6 +4,17 @@
     "tagline": "Azərbaycanda müasir incəsənət simpoziumları",
     "description": "ArtZone rəssamları, kuratorları və izləyiciləri Azərbaycanda düşünülmüş incəsənət görüşləri ətrafında birləşdirir."
   },
+  "a11y": {
+    "openMenu": "Menyunu aç",
+    "closeMenu": "Menyunu bağla",
+    "primaryNav": "Əsas naviqasiya",
+    "footerNav": "Altbilgi naviqasiyası"
+  },
+  "footer": {
+    "navigation": "Naviqasiya",
+    "contact": "Əlaqə",
+    "rights": "Bütün hüquqlar qorunur."
+  },
   "nav": {
     "home": "Ana səhifə",
     "about": "Haqqımızda",
@@ -44,9 +55,17 @@
     "viewDetails": "Ətraflı bax",
     "empty": "Hazırda bu bölmə üçün məzmun əlavə olunmayıb."
   },
+  "symposium": {
+    "artists": "İştirak edən rəssamlar"
+  },
   "artist": {
     "bio": "Bioqrafiya",
     "works": "Əsərlər",
+    "worksCount": "{count, plural, one {# əsər} other {# əsər}}",
+    "viewArtwork": "Əsərə bax",
+    "closeLightbox": "Böyük görünüşü bağla",
+    "previousArtwork": "Əvvəlki əsər",
+    "nextArtwork": "Növbəti əsər",
     "noWorks": "Bu rəssam üçün hələ əsər əlavə olunmayıb."
   }
 }

@@ -4,6 +4,17 @@
     "tagline": "Art symposiums in Azerbaijan",
     "description": "ArtZone gathers artists, curators, and audiences around considered art encounters in Azerbaijan."
   },
+  "a11y": {
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "primaryNav": "Primary navigation",
+    "footerNav": "Footer navigation"
+  },
+  "footer": {
+    "navigation": "Navigation",
+    "contact": "Contact",
+    "rights": "All rights reserved."
+  },
   "nav": {
     "home": "Home",
     "about": "About",
@@ -44,9 +55,17 @@
     "viewDetails": "View details",
     "empty": "No content has been added to this section yet."
   },
+  "symposium": {
+    "artists": "Participating artists"
+  },
   "artist": {
     "bio": "Biography",
     "works": "Works",
+    "worksCount": "{count, plural, one {# work} other {# works}}",
+    "viewArtwork": "View artwork",
+    "closeLightbox": "Close artwork view",
+    "previousArtwork": "Previous artwork",
+    "nextArtwork": "Next artwork",
     "noWorks": "No works have been added for this artist yet."
   }
 }

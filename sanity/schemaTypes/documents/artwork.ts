@@ -5,7 +5,7 @@ export const artwork = defineType({
   title: "Artwork",
   type: "document",
   fields: [
-    defineField({ name: "title", title: "Title", type: "localeString" }),
+    defineField({ name: "title", title: "Title", type: "optionalLocaleString" }),
     defineField({
       name: "image",
       title: "Image",
@@ -13,12 +13,11 @@ export const artwork = defineType({
       options: { hotspot: true },
       validation: (rule) => rule.required(),
     }),
-    defineField({ name: "medium", title: "Medium", type: "localeString" }),
+    defineField({ name: "medium", title: "Medium", type: "optionalLocaleString" }),
     defineField({
       name: "year",
       title: "Year",
       type: "number",
-      validation: (rule) => rule.min(1900).max(2100),
     }),
     defineField({
       name: "artist",

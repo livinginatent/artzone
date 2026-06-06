@@ -4,6 +4,7 @@ import {
   artistBySlugQuery,
   artistsQuery,
   eventsQuery,
+  symposiumBySlugQuery,
   symposiumsQuery,
 } from "./queries";
 import {
@@ -47,6 +48,22 @@ export async function getSymposiums(locale: Locale): Promise<Symposium[]> {
   if (!sanityClient) return sampleSymposiums[safeLocale];
 
   return sanityClient.fetch(symposiumsQuery, { locale: safeLocale });
+}
+
+export async function getSymposiumBySlug(
+  slug: string,
+  locale: Locale,
+): Promise<Symposium | null> {
+  const safeLocale = normalizeLocale(locale);
+
+  if (!sanityClient) {
+    return (
+      sampleSymposiums[safeLocale].find((symposium) => symposium.slug === slug) ??
+      null
+    );
+  }
+
+  return sanityClient.fetch(symposiumBySlugQuery, { slug, locale: safeLocale });
 }
 
 export async function getEvents(locale: Locale): Promise<Event[]> {

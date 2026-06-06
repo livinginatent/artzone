@@ -6,10 +6,10 @@ export type LocalizedText = {
 };
 
 export type Artwork = {
-  title: string;
+  title?: string;
   image?: string;
-  medium: string;
-  year: number;
+  medium?: string;
+  year?: number;
 };
 
 export type Artist = {

@@ -1,4 +1,5 @@
 import { defineField, defineType } from "sanity";
+import { ArtworkBatchUploadInput } from "../../components/ArtworkBatchUploadInput";
 
 type ArtistSlugSource = {
   name?: {
@@ -35,8 +36,16 @@ export const artist = defineType({
     defineField({
       name: "artworks",
       title: "Artworks",
+      description:
+        "Upload images in batch or add them individually. Title, medium, and year are optional.",
       type: "array",
-      of: [{ type: "reference", to: [{ type: "artwork" }] }],
+      of: [{ type: "artistArtwork" }],
+      options: {
+        layout: "grid",
+      },
+      components: {
+        input: ArtworkBatchUploadInput,
+      },
     }),
   ],
   preview: {
