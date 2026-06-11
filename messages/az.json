@@ -1,8 +1,8 @@
 {
   "site": {
-    "name": "ArtZone",
+    "name": "Arztzone",
     "tagline": "Azərbaycanda müasir incəsənət simpoziumları",
-    "description": "ArtZone rəssamları, kuratorları və izləyiciləri Azərbaycanda düşünülmüş incəsənət görüşləri ətrafında birləşdirir."
+    "description": "Arztzone rəssamları, kuratorları və izləyiciləri Azərbaycanda düşünülmüş incəsənət görüşləri ətrafında birləşdirir."
   },
   "a11y": {
     "openMenu": "Menyunu aç",
@@ -24,9 +24,9 @@
     "contact": "Əlaqə"
   },
   "home": {
-    "eyebrow": "ArtZone, Azərbaycan",
+    "eyebrow": "Arztzone, Azərbaycan",
     "title": "İncəsənətin sakit və diqqətli görüş yeri.",
-    "intro": "ArtZone yerli və beynəlxalq rəssamları Azərbaycanda keçirilən simpoziumlar, sərgilər və açıq studiya günləri vasitəsilə bir araya gətirir.",
+    "intro": "Arztzone yerli və beynəlxalq rəssamları Azərbaycanda keçirilən simpoziumlar, sərgilər və açıq studiya günləri vasitəsilə bir araya gətirir.",
     "primary": "Simpoziumlara bax",
     "secondary": "Rəssamları kəşf et",
     "featuredArtists": "Seçilmiş rəssamlar",
@@ -34,8 +34,8 @@
   },
   "about": {
     "title": "Məqsədimiz",
-    "body": "ArtZone sənətin tələsik təqdimatdan çox müşahidə, dialoq və peşəkar mübadilə tələb etdiyinə inanır. Biz rəssamların Azərbaycan mənzərəsi, tarixi və şəhər həyatından ilham alaraq yeni işlər yaratması üçün şərait qururuq.",
-    "practice": "ArtZone məkanla bağlı araşdırma proqramlarını, rəssam rezidensiyalarını və açıq söhbətləri dəstəkləyir.",
+    "body": "Arztzone sənətin tələsik təqdimatdan çox müşahidə, dialoq və peşəkar mübadilə tələb etdiyinə inanır. Biz rəssamların Azərbaycan mənzərəsi, tarixi və şəhər həyatından ilham alaraq yeni işlər yaratması üçün şərait qururuq.",
+    "practice": "Arztzone məkanla bağlı araşdırma proqramlarını, rəssam rezidensiyalarını və açıq söhbətləri dəstəkləyir.",
     "care": "Hər simpozium prosesə, materiala və iş ətrafında toplaşan insanlara diqqətlə qurulur."
   },
   "contact": {

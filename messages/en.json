@@ -1,8 +1,8 @@
 {
   "site": {
-    "name": "ArtZone",
+    "name": "Arztzone",
     "tagline": "Art symposiums in Azerbaijan",
-    "description": "ArtZone gathers artists, curators, and audiences around considered art encounters in Azerbaijan."
+    "description": "Arztzone gathers artists, curators, and audiences around considered art encounters in Azerbaijan."
   },
   "a11y": {
     "openMenu": "Open menu",
@@ -24,9 +24,9 @@
     "contact": "Contact"
   },
   "home": {
-    "eyebrow": "ArtZone, Azerbaijan",
+    "eyebrow": "Arztzone, Azerbaijan",
     "title": "A quiet meeting place for art and attention.",
-    "intro": "ArtZone brings local and international artists together through symposiums, exhibitions, and open studio days across Azerbaijan.",
+    "intro": "Arztzone brings local and international artists together through symposiums, exhibitions, and open studio days across Azerbaijan.",
     "primary": "View symposiums",
     "secondary": "Discover artists",
     "featuredArtists": "Featured artists",
@@ -34,8 +34,8 @@
   },
   "about": {
     "title": "Our purpose",
-    "body": "ArtZone believes art needs observation, dialogue, and professional exchange more than hurried presentation. We create conditions for artists to make new work shaped by Azerbaijan's landscape, history, and city life.",
-    "practice": "ArtZone supports research-led programs, artist residencies, and public conversations shaped by place.",
+    "body": "Arztzone believes art needs observation, dialogue, and professional exchange more than hurried presentation. We create conditions for artists to make new work shaped by Azerbaijan's landscape, history, and city life.",
+    "practice": "Arztzone supports research-led programs, artist residencies, and public conversations shaped by place.",
     "care": "Each symposium is built with care for process, material, and the people who gather around the work."
   },
   "contact": {

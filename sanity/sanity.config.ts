@@ -6,7 +6,7 @@ import { schemaTypes } from "./schemaTypes";
 
 export default defineConfig({
   name: "artzone",
-  title: "ArtZone Studio",
+  title: "Arztzone Studio",
   projectId,
   dataset,
   basePath: "/studio",
