@@ -41,10 +41,10 @@ export function SiteHeaderShell({ siteName }: SiteHeaderShellProps) {
       <div className="flex w-full items-center justify-between gap-4 py-2 pl-4 pr-4 sm:py-2.5 sm:pl-5 sm:pr-5 md:py-3 md:pl-6 md:pr-6 lg:pl-8 lg:pr-8">
         <SiteLogo className="shrink-0" name={siteName} />
 
-        <div className="flex shrink-0 items-center gap-4 md:gap-6">
+        <div className="flex shrink-0 items-center gap-4 lg:gap-6">
           <nav
             aria-label={t("a11y.primaryNav")}
-            className="hidden items-center gap-x-5 md:flex"
+            className="hidden items-center gap-x-5 lg:flex"
           >
             {navItems.map((item) => (
               <Link
@@ -57,7 +57,7 @@ export function SiteHeaderShell({ siteName }: SiteHeaderShellProps) {
             ))}
           </nav>
 
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <LanguageSwitcher />
           </div>
 
@@ -65,7 +65,7 @@ export function SiteHeaderShell({ siteName }: SiteHeaderShellProps) {
             aria-controls={menuId}
             aria-expanded={isOpen}
             aria-label={isOpen ? t("a11y.closeMenu") : t("a11y.openMenu")}
-            className="inline-flex size-11 shrink-0 items-center justify-center rounded-sm border border-line/80 bg-surface text-foreground transition hover:border-line md:hidden"
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-sm border border-line/80 bg-surface text-foreground transition hover:border-line lg:hidden"
             onClick={() => setIsOpen((open) => !open)}
             type="button"
           >
@@ -108,13 +108,13 @@ export function SiteHeaderShell({ siteName }: SiteHeaderShellProps) {
         <>
           <button
             aria-label={t("a11y.closeMenu")}
-            className="fixed inset-0 z-40 bg-foreground/20 backdrop-blur-[1px] md:hidden"
+            className="fixed inset-0 z-40 bg-foreground/20 backdrop-blur-[1px] lg:hidden"
             onClick={() => setIsOpen(false)}
             type="button"
           />
           <nav
             aria-label={t("a11y.primaryNav")}
-            className="absolute inset-x-0 top-full z-50 border-b border-line/70 bg-background shadow-sm md:hidden"
+            className="absolute inset-x-0 top-full z-50 border-b border-line/70 bg-background shadow-sm lg:hidden"
             id={menuId}
           >
             <div className="flex flex-col gap-6 px-4 py-6 sm:px-5 md:px-6 lg:px-8">

@@ -4,6 +4,8 @@ import {
   artistBySlugQuery,
   artistsQuery,
   eventsQuery,
+  galleriesQuery,
+  galleryBySlugQuery,
   symposiumBySlugQuery,
   symposiumsQuery,
 } from "./queries";
@@ -12,7 +14,13 @@ import {
   sampleEvents,
   sampleSymposiums,
 } from "@/lib/sample-content";
-import type { Artist, Event, Symposium } from "@/types/content";
+import type {
+  Artist,
+  Event,
+  Gallery,
+  GallerySummary,
+  Symposium,
+} from "@/types/content";
 import type { Locale } from "@/i18n/routing";
 
 function normalizeLocale(locale: string): Locale {
@@ -72,4 +80,23 @@ export async function getEvents(locale: Locale): Promise<Event[]> {
   if (!sanityClient) return sampleEvents[safeLocale];
 
   return sanityClient.fetch(eventsQuery, { locale: safeLocale });
+}
+
+export async function getGalleries(locale: Locale): Promise<GallerySummary[]> {
+  const safeLocale = normalizeLocale(locale);
+
+  if (!sanityClient) return [];
+
+  return sanityClient.fetch(galleriesQuery, { locale: safeLocale });
+}
+
+export async function getGalleryBySlug(
+  slug: string,
+  locale: Locale,
+): Promise<Gallery | null> {
+  const safeLocale = normalizeLocale(locale);
+
+  if (!sanityClient) return null;
+
+  return sanityClient.fetch(galleryBySlugQuery, { slug, locale: safeLocale });
 }

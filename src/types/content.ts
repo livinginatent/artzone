@@ -7,6 +7,7 @@ export type LocalizedText = {
 
 export type Artwork = {
   title?: string;
+  artist?: string;
   image?: string;
   medium?: string;
   year?: number;
@@ -30,9 +31,55 @@ export type Symposium = {
   artists: Pick<Artist, "name" | "slug">[];
 };
 
+export type EventCategory =
+  | "exhibition"
+  | "talk"
+  | "workshop"
+  | "performance"
+  | "openStudio";
+
 export type Event = {
+  id?: string;
   title: string;
+  category?: EventCategory;
   date: string;
+  endDate?: string;
   location: string;
   description: string;
+  image?: string;
+  lqip?: string;
+  admission?: string;
+  registrationUrl?: string;
+  gallery?: { name: string; slug: string };
+};
+
+export type GalleryArtwork = Artwork & {
+  width?: number;
+  height?: number;
+  lqip?: string;
+};
+
+export type GalleryFact = {
+  label: string;
+  value: string;
+};
+
+export type GallerySummary = {
+  name: string;
+  slug: string;
+  tagline?: string;
+  location?: string;
+  heroImage?: string;
+  heroLqip?: string;
+};
+
+export type Gallery = GallerySummary & {
+  intro?: string;
+  description?: string;
+  facts: GalleryFact[];
+  artworks: GalleryArtwork[];
+  address?: string;
+  openingHours?: string;
+  email?: string;
+  mapUrl?: string;
 };

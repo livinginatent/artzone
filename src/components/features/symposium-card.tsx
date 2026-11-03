@@ -18,7 +18,6 @@ export function SymposiumCard({
     dateStyle: "medium",
   }).format(new Date(symposium.date));
   const image = symposium.coverImage || "/images/symposium-gobustan.svg";
-  const isClickable = variant === "home";
 
   const content = (
     <>
@@ -44,21 +43,17 @@ export function SymposiumCard({
     </>
   );
 
-  const className = `group grid overflow-hidden border border-line bg-surface ${
-    variant === "home" ? "cursor-pointer transition hover:border-accent/40 md:grid-cols-[0.85fr_1fr]" : ""
+  const className = `group grid overflow-hidden border border-line bg-surface transition hover:border-accent/40 ${
+    variant === "home" ? "md:grid-cols-[0.85fr_1fr]" : ""
   }`;
 
-  if (isClickable) {
-    return (
-      <Link
-        aria-label={symposium.title}
-        className={className}
-        href={`/symposiums/${symposium.slug}`}
-      >
-        {content}
-      </Link>
-    );
-  }
-
-  return <article className={className}>{content}</article>;
+  return (
+    <Link
+      aria-label={symposium.title}
+      className={className}
+      href={`/symposiums/${symposium.slug}`}
+    >
+      {content}
+    </Link>
+  );
 }

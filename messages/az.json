@@ -18,6 +18,7 @@
   "nav": {
     "home": "Ana səhifə",
     "about": "Haqqımızda",
+    "galleries": "Qalereyalar",
     "symposiums": "Simpoziumlar",
     "events": "Tədbirlər",
     "artists": "Rəssamlar",
@@ -30,7 +31,29 @@
     "primary": "Simpoziumlara bax",
     "secondary": "Rəssamları kəşf et",
     "featuredArtists": "Seçilmiş rəssamlar",
-    "recentSymposiums": "Son simpoziumlar"
+    "recentSymposiums": "Son simpoziumlar",
+    "explore": "Artzone-u kəşf edin",
+    "index": {
+      "galleries": "Çay, dağ və dəniz kənarında üç məkan",
+      "symposiums": "Hər il yeni məkanda bir həftəlik yaradıcılıq",
+      "events": "Açılışlar, söhbətlər və emalatxanalar",
+      "artists": "Əsərlərin arxasındakı insanlar"
+    },
+    "aboutEyebrow": "Artzone haqqında",
+    "aboutLink": "Hekayəmizi oxuyun",
+    "galleriesTitle": "Üç qalereya, üç mənzərə",
+    "galleriesLink": "Bütün qalereyalar",
+    "symposiumsIntro": "Hər il Artzone rəssamları bir həftəlik bir məkanda işləməyə dəvət edir — və yalnız orada yarana biləcək əsərlərlə qayıtmağa.",
+    "symposiumsLink": "Bütün simpoziumlar",
+    "latest": "Ən son",
+    "eventsTitle": "Qarşıda",
+    "eventsIntro": "Yaxın həftələrdə qalereyalarımızda və emalatxanalarımızda nələr baş verir.",
+    "eventsLink": "Tam proqram",
+    "artistsLink": "Bütün rəssamlar",
+    "contactEyebrow": "Əlaqə saxlayın",
+    "contactTitle": "İdeyanız, layihəniz və ya sualınız var?",
+    "contactText": "Rəssamlardan, kuratorlardan, tərəfdaşlardan və mediadan eşitməyə şadıq.",
+    "contactCta": "Bizimlə əlaqə"
   },
   "about": {
     "title": "Məqsədimiz",
@@ -67,5 +90,46 @@
     "previousArtwork": "Əvvəlki əsər",
     "nextArtwork": "Növbəti əsər",
     "noWorks": "Bu rəssam üçün hələ əsər əlavə olunmayıb."
+  },
+  "gallery": {
+    "brand": "Artzone Qalereyası",
+    "fullName": "Artzone {name} Qalereyası",
+    "listTitle": "Qalereyalarımız",
+    "listIntro": "Üç mənzərədə üç məkan — çay sahilində, dağlarda və Xəzər sahilində. Hər birinin öz proqramı, öz işığı və öz kolleksiyası var.",
+    "breadcrumb": "Qalereyalar",
+    "about": "Qalereya haqqında",
+    "collection": "Kolleksiyada",
+    "worksCount": "{count, plural, one {# əsər} other {# əsər}}",
+    "viewArtwork": "Əsərə bax",
+    "enlarge": "Bax",
+    "visit": "Ziyarəti planlayın",
+    "address": "Ünvan",
+    "hours": "İş saatları",
+    "contact": "Əlaqə",
+    "directions": "Yol tarifi",
+    "explore": "Digər qalereyaları kəşf edin",
+    "visitGallery": "Qalereyaya keç",
+    "scroll": "Aşağı",
+    "noWorks": "Bu qalereyaya hələ əsər əlavə olunmayıb."
+  },
+  "events": {
+    "eyebrow": "Proqram",
+    "intro": "Qalereyalarımızda və emalatxanalarımızda açılışlar, söhbətlər, emalatxanalar və axşam proqramları. Tədbirlərin çoxu pulsuzdur.",
+    "nextUp": "Növbəti",
+    "upcoming": "Digər qarşıdakı tədbirlər",
+    "past": "Keçmiş tədbirlər",
+    "filter": "Tədbirləri kateqoriyaya görə süz",
+    "all": "Hamısı",
+    "noUpcoming": "Hazırda qarşıdakı tədbir yoxdur. Yeni tarixlər ilk olaraq burada elan olunur.",
+    "noMatch": "Bu kateqoriyada qarşıdakı tədbir yoxdur.",
+    "addToCalendar": "Təqvimə əlavə et",
+    "register": "Qeydiyyat",
+    "categories": {
+      "exhibition": "Sərgi",
+      "talk": "Söhbət",
+      "workshop": "Emalatxana",
+      "performance": "Çıxış",
+      "openStudio": "Açıq emalatxana"
+    }
   }
 }

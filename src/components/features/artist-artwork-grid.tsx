@@ -1,8 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import type { Artwork } from "@/types/content";
+import {
+  ArtworkLightbox,
+  getArtworkDetails,
+  useArtworkLightbox,
+} from "./artwork-lightbox";
 
 type ArtistArtworkGridProps = {
   artworks: Artwork[];
@@ -15,10 +20,6 @@ type ArtistArtworkGridProps = {
   worksLabel?: string;
 };
 
-function getArtworkDetails(artwork: Artwork) {
-  return [artwork.medium, artwork.year].filter(Boolean);
-}
-
 export function ArtistArtworkGrid({
   artworks,
   closeLabel,
@@ -30,61 +31,11 @@ export function ArtistArtworkGrid({
   worksLabel,
 }: ArtistArtworkGridProps) {
   const viewableArtworks = artworks.filter((artwork) => artwork.image);
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const lightbox = useArtworkLightbox(viewableArtworks.length);
   const activeArtwork =
-    activeIndex === null ? null : viewableArtworks[activeIndex] ?? null;
-
-  const closeLightbox = useCallback(() => {
-    setActiveIndex(null);
-  }, []);
-
-  const showPrevious = useCallback(() => {
-    setActiveIndex((current) => {
-      if (current === null || viewableArtworks.length === 0) {
-        return current;
-      }
-
-      return (current - 1 + viewableArtworks.length) % viewableArtworks.length;
-    });
-  }, [viewableArtworks.length]);
-
-  const showNext = useCallback(() => {
-    setActiveIndex((current) => {
-      if (current === null || viewableArtworks.length === 0) {
-        return current;
-      }
-
-      return (current + 1) % viewableArtworks.length;
-    });
-  }, [viewableArtworks.length]);
-
-  useEffect(() => {
-    if (activeIndex === null) {
-      return;
-    }
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        closeLightbox();
-      }
-
-      if (event.key === "ArrowLeft") {
-        showPrevious();
-      }
-
-      if (event.key === "ArrowRight") {
-        showNext();
-      }
-    };
-
-    document.body.style.overflow = "hidden";
-    document.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = "";
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [activeIndex, closeLightbox, showNext, showPrevious]);
+    lightbox.activeIndex === null
+      ? null
+      : viewableArtworks[lightbox.activeIndex] ?? null;
 
   return (
     <>
@@ -126,7 +77,7 @@ export function ArtistArtworkGrid({
                             : viewLabel
                         }
                         className="block w-full text-left"
-                        onClick={() => setActiveIndex(viewableIndex)}
+                        onClick={() => lightbox.open(viewableIndex)}
                         type="button"
                       >
                         <div className="relative aspect-[4/5] overflow-hidden bg-line">
@@ -197,81 +148,16 @@ export function ArtistArtworkGrid({
         )}
       </section>
 
-      {activeArtwork?.image ? (
-        <div
-          aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8"
-          role="dialog"
-        >
-          <button
-            aria-label={closeLabel}
-            className="absolute inset-0 bg-foreground/80 backdrop-blur-[2px]"
-            onClick={closeLightbox}
-            type="button"
-          />
-
-          <div className="relative z-10 flex w-full max-w-6xl flex-col overflow-hidden border border-line/70 bg-background shadow-[0_30px_80px_-30px_rgba(31,27,22,0.65)]">
-            <div className="flex items-center justify-between border-b border-line/70 px-4 py-3 sm:px-5">
-              <div className="min-w-0 pr-4">
-                {activeArtwork.title ? (
-                  <p className="truncate font-serif text-2xl font-medium">
-                    {activeArtwork.title}
-                  </p>
-                ) : null}
-                {getArtworkDetails(activeArtwork).length > 0 ? (
-                  <p className="mt-1 truncate text-sm text-muted">
-                    {getArtworkDetails(activeArtwork).join(" · ")}
-                  </p>
-                ) : null}
-              </div>
-              <button
-                aria-label={closeLabel}
-                className="inline-flex size-10 shrink-0 items-center justify-center border border-line/80 bg-surface text-foreground transition hover:border-line"
-                onClick={closeLightbox}
-                type="button"
-              >
-                <span aria-hidden="true" className="text-xl leading-none">
-                  ×
-                </span>
-              </button>
-            </div>
-
-            <div className="relative bg-[#1f1b16] p-4 sm:p-8">
-              <div className="relative h-[60vh] w-full sm:h-[70vh]">
-                <Image
-                  alt={activeArtwork.title || "Artwork"}
-                  className="object-contain"
-                  fill
-                  priority
-                  sizes="100vw"
-                  src={activeArtwork.image}
-                />
-              </div>
-
-              {viewableArtworks.length > 1 ? (
-                <>
-                  <button
-                    aria-label={previousLabel}
-                    className="absolute left-3 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center border border-line/30 bg-background/90 text-foreground transition hover:bg-background sm:left-5"
-                    onClick={showPrevious}
-                    type="button"
-                  >
-                    ‹
-                  </button>
-                  <button
-                    aria-label={nextLabel}
-                    className="absolute right-3 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center border border-line/30 bg-background/90 text-foreground transition hover:bg-background sm:right-5"
-                    onClick={showNext}
-                    type="button"
-                  >
-                    ›
-                  </button>
-                </>
-              ) : null}
-            </div>
-          </div>
-        </div>
-      ) : null}
+      <ArtworkLightbox
+        artwork={activeArtwork}
+        closeLabel={closeLabel}
+        hasNavigation={viewableArtworks.length > 1}
+        nextLabel={nextLabel}
+        onClose={lightbox.close}
+        onNext={lightbox.showNext}
+        onPrevious={lightbox.showPrevious}
+        previousLabel={previousLabel}
+      />
     </>
   );
 }

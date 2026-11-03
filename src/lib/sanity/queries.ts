@@ -58,8 +58,54 @@ export const symposiumBySlugQuery = `*[_type == "symposium" && slug.current == $
 }`;
 
 export const eventsQuery = `*[_type == "event"] | order(date asc) {
+  "id": _id,
   "title": ${localized("title")},
+  category,
   date,
+  endDate,
   "location": ${localized("location")},
-  "description": ${localized("description")}
+  "description": ${localized("description")},
+  "image": image.asset->url,
+  "lqip": image.asset->metadata.lqip,
+  "admission": ${localized("admission")},
+  registrationUrl,
+  "gallery": gallery->{
+    "name": ${localized("name")},
+    "slug": slug.current
+  }
+}`;
+
+const gallerySummaryFields = `"name": ${localized("name")},
+  "slug": slug.current,
+  "tagline": ${localized("tagline")},
+  "location": ${localized("location")},
+  "heroImage": heroImage.asset->url,
+  "heroLqip": heroImage.asset->metadata.lqip`;
+
+export const galleriesQuery = `*[_type == "gallery"] | order(order asc, name.az asc) {
+  ${gallerySummaryFields}
+}`;
+
+export const galleryBySlugQuery = `*[_type == "gallery" && slug.current == $slug][0] {
+  ${gallerySummaryFields},
+  "intro": ${localized("intro")},
+  "description": ${localized("description")},
+  "facts": coalesce(facts[], [])[]{
+    "label": ${localized("label")},
+    "value": ${localized("value")}
+  },
+  "artworks": coalesce(artworks[], [])[]{
+    "title": ${localized("title")},
+    artist,
+    "medium": ${localized("medium")},
+    year,
+    "image": image.asset->url,
+    "width": image.asset->metadata.dimensions.width,
+    "height": image.asset->metadata.dimensions.height,
+    "lqip": image.asset->metadata.lqip
+  },
+  "address": ${localized("address")},
+  "openingHours": ${localized("openingHours")},
+  email,
+  mapUrl
 }`;

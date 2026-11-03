@@ -18,6 +18,7 @@
   "nav": {
     "home": "Home",
     "about": "About",
+    "galleries": "Galleries",
     "symposiums": "Symposiums",
     "events": "Events",
     "artists": "Artists",
@@ -30,7 +31,29 @@
     "primary": "View symposiums",
     "secondary": "Discover artists",
     "featuredArtists": "Featured artists",
-    "recentSymposiums": "Recent symposiums"
+    "recentSymposiums": "Recent symposiums",
+    "explore": "Explore Artzone",
+    "index": {
+      "galleries": "Three spaces by river, mountain and sea",
+      "symposiums": "A week of making, every year, somewhere new",
+      "events": "Openings, talks and workshops",
+      "artists": "The people behind the work"
+    },
+    "aboutEyebrow": "About Artzone",
+    "aboutLink": "Read our story",
+    "galleriesTitle": "Three galleries, three landscapes",
+    "galleriesLink": "All galleries",
+    "symposiumsIntro": "Each year Artzone invites artists to spend a week working in one place — and to leave with work that could only have been made there.",
+    "symposiumsLink": "All symposiums",
+    "latest": "Latest",
+    "eventsTitle": "Coming up",
+    "eventsIntro": "What's on across our galleries and studios in the weeks ahead.",
+    "eventsLink": "Full programme",
+    "artistsLink": "All artists",
+    "contactEyebrow": "Get in touch",
+    "contactTitle": "Have an idea, a project or a question?",
+    "contactText": "We'd love to hear from artists, curators, partners and press.",
+    "contactCta": "Contact us"
   },
   "about": {
     "title": "Our purpose",
@@ -67,5 +90,46 @@
     "previousArtwork": "Previous artwork",
     "nextArtwork": "Next artwork",
     "noWorks": "No works have been added for this artist yet."
+  },
+  "gallery": {
+    "brand": "Artzone Gallery",
+    "fullName": "Artzone Gallery {name}",
+    "listTitle": "Our galleries",
+    "listIntro": "Three rooms in three landscapes — by the river, in the mountains and on the Caspian shore. Each with its own programme, its own light, and its own collection.",
+    "breadcrumb": "Galleries",
+    "about": "About the gallery",
+    "collection": "In the collection",
+    "worksCount": "{count, plural, one {# work} other {# works}}",
+    "viewArtwork": "View artwork",
+    "enlarge": "View",
+    "visit": "Plan your visit",
+    "address": "Address",
+    "hours": "Opening hours",
+    "contact": "Contact",
+    "directions": "Get directions",
+    "explore": "Explore other galleries",
+    "visitGallery": "Visit gallery",
+    "scroll": "Scroll",
+    "noWorks": "No works have been added to this gallery yet."
+  },
+  "events": {
+    "eyebrow": "Programme",
+    "intro": "Openings, talks, workshops and evenings across our galleries and studios. Most events are free — come as you are.",
+    "nextUp": "Next up",
+    "upcoming": "More upcoming",
+    "past": "Past events",
+    "filter": "Filter events by category",
+    "all": "All",
+    "noUpcoming": "There are no upcoming events right now. New dates are announced here first.",
+    "noMatch": "No upcoming events in this category.",
+    "addToCalendar": "Add to calendar",
+    "register": "Register",
+    "categories": {
+      "exhibition": "Exhibition",
+      "talk": "Talk",
+      "workshop": "Workshop",
+      "performance": "Performance",
+      "openStudio": "Open studio"
+    }
   }
 }

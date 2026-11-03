@@ -27,7 +27,9 @@ export function ArtistBento({ artists, cta }: ArtistBentoProps) {
   if (!featured) return null;
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[1.25fr_0.75fr]">
+    <div
+      className={`grid gap-5 ${supporting.length > 0 ? "lg:grid-cols-[1.25fr_0.75fr]" : ""}`}
+    >
       <Link
         className="group relative min-h-[34rem] overflow-hidden bg-foreground text-surface"
         href={`/artists/${featured.slug}`}
