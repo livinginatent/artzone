@@ -83,3 +83,35 @@ export type Gallery = GallerySummary & {
   email?: string;
   mapUrl?: string;
 };
+
+export type AboutPage = {
+  eyebrow?: string;
+  title?: string;
+  lead?: string;
+  factsLabel?: string;
+  facts: { label?: string; value?: string }[];
+  body?: PortableTextBlock[];
+  closing?: string;
+  signature?: string;
+  homeSummary?: string;
+  homeHighlights: { text?: string }[];
+};
+
+export type GalleriesPage = {
+  title?: string;
+  intro?: string;
+  body?: PortableTextBlock[];
+  buyTitle?: string;
+  buyText?: string;
+  buyCta?: string;
+  whatsapp?: string;
+};
+
+export type ArtistsPage = {
+  title?: string;
+  intro?: string;
+  joinTitle?: string;
+  joinBody?: PortableTextBlock[];
+  joinCta?: string;
+  joinEmail?: string;
+};

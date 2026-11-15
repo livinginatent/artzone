@@ -1,7 +1,10 @@
+import { aboutPage } from "./documents/aboutPage";
 import { artist } from "./documents/artist";
+import { artistsPage } from "./documents/artistsPage";
 import { artwork } from "./documents/artwork";
 import { event } from "./documents/event";
 import { gallery } from "./documents/gallery";
+import { galleriesPage } from "./documents/galleriesPage";
 import { symposium } from "./documents/symposium";
 import { localeBlockContent } from "./objects/localeBlockContent";
 import { artistArtwork } from "./objects/artistArtwork";
@@ -17,6 +20,9 @@ export const schemaTypes = [
   gallery,
   symposium,
   event,
+  aboutPage,
+  galleriesPage,
+  artistsPage,
   artistArtwork,
   galleryArtwork,
   galleryFact,

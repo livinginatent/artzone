@@ -1,8 +1,8 @@
 {
   "site": {
-    "name": "Arztzone",
+    "name": "Artzone",
     "tagline": "Art symposiums in Azerbaijan",
-    "description": "Arztzone gathers artists, curators, and audiences around considered art encounters in Azerbaijan."
+    "description": "Artzone gathers artists, curators, and audiences around considered art encounters in Azerbaijan."
   },
   "a11y": {
     "openMenu": "Open menu",
@@ -25,9 +25,9 @@
     "contact": "Contact"
   },
   "home": {
-    "eyebrow": "Arztzone, Azerbaijan",
+    "eyebrow": "Artzone, Azerbaijan",
     "title": "A quiet meeting place for art and attention.",
-    "intro": "Arztzone brings local and international artists together through symposiums, exhibitions, and open studio days across Azerbaijan.",
+    "intro": "Artzone brings local and international artists together through symposiums, exhibitions, and open studio days across Azerbaijan.",
     "primary": "View symposiums",
     "secondary": "Discover artists",
     "featuredArtists": "Featured artists",
@@ -54,12 +54,6 @@
     "contactTitle": "Have an idea, a project or a question?",
     "contactText": "We'd love to hear from artists, curators, partners and press.",
     "contactCta": "Contact us"
-  },
-  "about": {
-    "title": "Our purpose",
-    "body": "Arztzone believes art needs observation, dialogue, and professional exchange more than hurried presentation. We create conditions for artists to make new work shaped by Azerbaijan's landscape, history, and city life.",
-    "practice": "Arztzone supports research-led programs, artist residencies, and public conversations shaped by place.",
-    "care": "Each symposium is built with care for process, material, and the people who gather around the work."
   },
   "contact": {
     "title": "Contact us",
@@ -94,8 +88,6 @@
   "gallery": {
     "brand": "Artzone Gallery",
     "fullName": "Artzone Gallery {name}",
-    "listTitle": "Our galleries",
-    "listIntro": "Three rooms in three landscapes — by the river, in the mountains and on the Caspian shore. Each with its own programme, its own light, and its own collection.",
     "breadcrumb": "Galleries",
     "about": "About the gallery",
     "collection": "In the collection",

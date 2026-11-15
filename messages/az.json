@@ -1,8 +1,8 @@
 {
   "site": {
-    "name": "Arztzone",
+    "name": "Artzone",
     "tagline": "Azərbaycanda müasir incəsənət simpoziumları",
-    "description": "Arztzone rəssamları, kuratorları və izləyiciləri Azərbaycanda düşünülmüş incəsənət görüşləri ətrafında birləşdirir."
+    "description": "Artzone rəssamları, kuratorları və izləyiciləri Azərbaycanda düşünülmüş incəsənət görüşləri ətrafında birləşdirir."
   },
   "a11y": {
     "openMenu": "Menyunu aç",
@@ -25,9 +25,9 @@
     "contact": "Əlaqə"
   },
   "home": {
-    "eyebrow": "Arztzone, Azərbaycan",
+    "eyebrow": "Artzone, Azərbaycan",
     "title": "İncəsənətin sakit və diqqətli görüş yeri.",
-    "intro": "Arztzone yerli və beynəlxalq rəssamları Azərbaycanda keçirilən simpoziumlar, sərgilər və açıq studiya günləri vasitəsilə bir araya gətirir.",
+    "intro": "Artzone yerli və beynəlxalq rəssamları Azərbaycanda keçirilən simpoziumlar, sərgilər və açıq studiya günləri vasitəsilə bir araya gətirir.",
     "primary": "Simpoziumlara bax",
     "secondary": "Rəssamları kəşf et",
     "featuredArtists": "Seçilmiş rəssamlar",
@@ -54,12 +54,6 @@
     "contactTitle": "İdeyanız, layihəniz və ya sualınız var?",
     "contactText": "Rəssamlardan, kuratorlardan, tərəfdaşlardan və mediadan eşitməyə şadıq.",
     "contactCta": "Bizimlə əlaqə"
-  },
-  "about": {
-    "title": "Məqsədimiz",
-    "body": "Arztzone sənətin tələsik təqdimatdan çox müşahidə, dialoq və peşəkar mübadilə tələb etdiyinə inanır. Biz rəssamların Azərbaycan mənzərəsi, tarixi və şəhər həyatından ilham alaraq yeni işlər yaratması üçün şərait qururuq.",
-    "practice": "Arztzone məkanla bağlı araşdırma proqramlarını, rəssam rezidensiyalarını və açıq söhbətləri dəstəkləyir.",
-    "care": "Hər simpozium prosesə, materiala və iş ətrafında toplaşan insanlara diqqətlə qurulur."
   },
   "contact": {
     "title": "Bizimlə əlaqə",
@@ -94,8 +88,6 @@
   "gallery": {
     "brand": "Artzone Qalereyası",
     "fullName": "Artzone {name} Qalereyası",
-    "listTitle": "Qalereyalarımız",
-    "listIntro": "Üç mənzərədə üç məkan — çay sahilində, dağlarda və Xəzər sahilində. Hər birinin öz proqramı, öz işığı və öz kolleksiyası var.",
     "breadcrumb": "Qalereyalar",
     "about": "Qalereya haqqında",
     "collection": "Kolleksiyada",

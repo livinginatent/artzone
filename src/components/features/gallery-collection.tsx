@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import type { GalleryArtwork } from "@/types/content";
 import { ArtworkLightbox, useArtworkLightbox } from "./artwork-lightbox";
 
@@ -16,15 +17,57 @@ type GalleryCollectionProps = {
   worksLabel: string;
 };
 
-// A salon-style hang on large screens: alternating widths and vertical offsets
-// so the wall reads as curated rather than as a uniform grid.
-const wallLayout = [
-  "lg:col-span-7",
-  "lg:col-span-4 lg:col-start-9 lg:mt-32",
-  "lg:col-span-5 lg:col-start-2",
-  "lg:col-span-5 lg:col-start-8 lg:mt-20",
-  "lg:col-span-8 lg:col-start-3",
-];
+type Placement = { column: number; row: number; span: number; stretched: boolean };
+
+/**
+ * Bento layout without holes. Portrait works take a tall tile (two rows), the
+ * rest one row. Works are spread across columns so every column adds up to the
+ * same height (tall works first, then the rest into the shortest column), and
+ * tall tiles sit lower in each successive column so they don't line up.
+ * Only if the counts can't balance is a column's last tile stretched; it then
+ * shows the whole work over a blurred backdrop instead of cropping it.
+ */
+function getPlacements(artworks: GalleryArtwork[], columns: number): Placement[] {
+  const spans = artworks.map((artwork) =>
+    (artwork.height ?? 0) > (artwork.width ?? 0) * 1.1 ? 2 : 1,
+  );
+  const stacks: number[][] = Array.from({ length: columns }, () => []);
+  const heights = Array<number>(columns).fill(0);
+  const byHeight = spans
+    .map((span, index) => ({ span, index }))
+    .sort((a, b) => b.span - a.span || a.index - b.index);
+
+  for (const { span, index } of byHeight) {
+    const column = heights.indexOf(Math.min(...heights));
+    stacks[column].push(index);
+    heights[column] += span;
+  }
+
+  const total = Math.max(...heights);
+  const placements: Placement[] = [];
+
+  stacks.forEach((stack, column) => {
+    // Tall tiles go after `column` single tiles: top, middle, bottom, ...
+    const ordered = [...stack].sort((a, b) => a - b);
+    const singles = ordered.filter((index) => spans[index] === 1);
+    const talls = ordered.filter((index) => spans[index] === 2);
+    const offset = Math.min(column, singles.length);
+    const rotated = [...singles.slice(0, offset), ...talls, ...singles.slice(offset)];
+    let row = 0;
+
+    rotated.forEach((index, position) => {
+      const isLast = position === rotated.length - 1;
+      const span = isLast ? total - row : spans[index];
+      placements[index] = { column, row, span, stretched: span > spans[index] };
+      row += span;
+    });
+  });
+
+  return placements;
+}
+
+const gridArea = ({ column, row, span }: Placement) =>
+  `${row + 1} / ${column + 1} / span ${span} / auto`;
 
 export function GalleryCollection({
   artworks,
@@ -43,6 +86,8 @@ export function GalleryCollection({
     lightbox.activeIndex === null
       ? null
       : viewableArtworks[lightbox.activeIndex] ?? null;
+  const twoColumn = getPlacements(viewableArtworks, 2);
+  const threeColumn = getPlacements(viewableArtworks, 3);
 
   return (
     <>
@@ -56,63 +101,75 @@ export function GalleryCollection({
       </div>
 
       {viewableArtworks.length > 0 ? (
-        <div className="mt-12 grid items-start gap-x-8 gap-y-16 sm:grid-cols-2 md:mt-16 lg:grid-cols-12 lg:gap-y-24">
+        <div className="mt-12 grid auto-rows-[20rem] gap-3 sm:auto-rows-[15rem] sm:grid-cols-2 md:mt-16 md:gap-4 lg:auto-rows-[17rem] lg:grid-cols-3">
           {viewableArtworks.map((artwork, index) => {
-            const details = [artwork.medium, artwork.year].filter(Boolean);
+            const area = {
+              "--area-2": gridArea(twoColumn[index]),
+              "--area-3": gridArea(threeColumn[index]),
+            } as CSSProperties;
+            const stretched2 = twoColumn[index].stretched;
+            const stretched3 = threeColumn[index].stretched;
+            const fit = `object-cover ${stretched2 ? "sm:object-contain" : ""} ${
+              stretched3 ? "lg:object-contain" : stretched2 ? "lg:object-cover" : ""
+            }`;
+            const details = [artwork.artist, artwork.medium, artwork.year].filter(Boolean);
 
             return (
               <figure
-                className={`group ${index === 0 ? "sm:col-span-2" : ""} ${wallLayout[index % wallLayout.length]}`}
+                className="group relative sm:[grid-area:var(--area-2)] lg:[grid-area:var(--area-3)]"
                 key={artwork.image}
+                style={area}
               >
                 <button
                   aria-label={
                     artwork.title ? `${viewLabel}: ${artwork.title}` : viewLabel
                   }
-                  className="relative block w-full cursor-zoom-in overflow-hidden bg-line shadow-[0_32px_60px_-36px_rgba(31,27,22,0.6)] transition duration-500 hover:-translate-y-1 hover:shadow-[0_40px_70px_-34px_rgba(31,27,22,0.7)] focus-visible:outline-offset-4"
+                  className="relative block h-full w-full cursor-zoom-in overflow-hidden bg-line focus-visible:outline-offset-4"
                   onClick={() => lightbox.open(index)}
                   type="button"
                 >
+                  {stretched2 || stretched3 ? (
+                    <Image
+                      alt=""
+                      aria-hidden="true"
+                      className={`scale-110 object-cover blur-2xl brightness-90 ${
+                        stretched2 ? "" : "sm:hidden"
+                      } ${stretched3 ? "lg:block" : "lg:hidden"}`}
+                      fill
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      src={artwork.image!}
+                    />
+                  ) : null}
                   <Image
                     alt={artwork.title || "Artwork"}
                     blurDataURL={artwork.lqip}
-                    className="h-auto w-full transition duration-700 group-hover:scale-[1.02]"
-                    height={artwork.height ?? 1000}
+                    className={`${fit} transition duration-700 group-hover:scale-[1.03]`}
+                    fill
                     placeholder={artwork.lqip ? "blur" : "empty"}
-                    sizes={
-                      index === 0 || index === 4
-                        ? "(min-width: 1024px) 66vw, 100vw"
-                        : "(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 100vw"
-                    }
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                     src={artwork.image!}
-                    width={artwork.width ?? 800}
                   />
-                  <span className="pointer-events-none absolute bottom-4 right-4 bg-background/90 px-3 py-1.5 text-[0.68rem] uppercase tracking-[0.22em] text-foreground opacity-0 transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                  <span className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/60 to-transparent opacity-80 transition duration-300 group-hover:opacity-100" />
+                  <span className="pointer-events-none absolute right-4 top-4 bg-background/90 px-3 py-1.5 text-[0.68rem] uppercase tracking-[0.22em] text-foreground opacity-0 transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
                     {enlargeLabel}
                   </span>
                 </button>
-
-                <figcaption className="mt-5 flex gap-4">
-                  <span className="pt-1 font-serif text-lg italic text-accent">
+                <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end gap-3 p-4 text-left text-white md:p-5">
+                  <span className="font-serif text-lg italic text-white/80">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <div className="min-w-0">
+                  <span className="min-w-0">
                     {artwork.title ? (
-                      <p className="font-serif text-2xl font-medium leading-tight">
+                      <span className="block truncate font-serif text-xl leading-tight">
                         {artwork.title}
-                      </p>
-                    ) : null}
-                    {artwork.artist ? (
-                      <p className="mt-1 text-sm text-foreground/80">
-                        {artwork.artist}
-                      </p>
+                      </span>
                     ) : null}
                     {details.length > 0 ? (
-                      <p className="mt-1 text-sm text-muted">
+                      <span className="mt-0.5 block truncate text-xs text-white/75">
                         {details.join(" · ")}
-                      </p>
+                      </span>
                     ) : null}
-                  </div>
+                  </span>
                 </figcaption>
               </figure>
             );

@@ -109,3 +109,40 @@ export const galleryBySlugQuery = `*[_type == "gallery" && slug.current == $slug
   email,
   mapUrl
 }`;
+
+export const aboutPageQuery = `*[_id == "aboutPage"][0] {
+  "eyebrow": ${localized("eyebrow")},
+  "title": ${localized("title")},
+  "lead": ${localized("lead")},
+  "factsLabel": ${localized("factsLabel")},
+  "facts": coalesce(facts[], [])[]{
+    "label": ${localized("label")},
+    "value": ${localized("value")}
+  },
+  "body": ${localized("body")},
+  "closing": ${localized("closing")},
+  "signature": ${localized("signature")},
+  "homeSummary": ${localized("homeSummary")},
+  "homeHighlights": coalesce(homeHighlights[], [])[]{
+    "text": select($locale == "en" => coalesce(en, az), az)
+  }
+}`;
+
+export const galleriesPageQuery = `*[_id == "galleriesPage"][0] {
+  "title": ${localized("title")},
+  "intro": ${localized("intro")},
+  "body": ${localized("body")},
+  "buyTitle": ${localized("buyTitle")},
+  "buyText": ${localized("buyText")},
+  "buyCta": ${localized("buyCta")},
+  whatsapp
+}`;
+
+export const artistsPageQuery = `*[_id == "artistsPage"][0] {
+  "title": ${localized("title")},
+  "intro": ${localized("intro")},
+  "joinTitle": ${localized("joinTitle")},
+  "joinBody": ${localized("joinBody")},
+  "joinCta": ${localized("joinCta")},
+  joinEmail
+}`;

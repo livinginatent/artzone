@@ -1,9 +1,12 @@
 import "server-only";
 import { sanityClient } from "./client";
 import {
+  aboutPageQuery,
   artistBySlugQuery,
+  artistsPageQuery,
   artistsQuery,
   eventsQuery,
+  galleriesPageQuery,
   galleriesQuery,
   galleryBySlugQuery,
   symposiumBySlugQuery,
@@ -15,8 +18,11 @@ import {
   sampleSymposiums,
 } from "@/lib/sample-content";
 import type {
+  AboutPage,
   Artist,
+  ArtistsPage,
   Event,
+  GalleriesPage,
   Gallery,
   GallerySummary,
   Symposium,
@@ -99,4 +105,26 @@ export async function getGalleryBySlug(
   if (!sanityClient) return null;
 
   return sanityClient.fetch(galleryBySlugQuery, { slug, locale: safeLocale });
+}
+
+export async function getAboutPage(locale: Locale): Promise<AboutPage | null> {
+  if (!sanityClient) return null;
+
+  return sanityClient.fetch(aboutPageQuery, { locale: normalizeLocale(locale) });
+}
+
+export async function getGalleriesPage(
+  locale: Locale,
+): Promise<GalleriesPage | null> {
+  if (!sanityClient) return null;
+
+  return sanityClient.fetch(galleriesPageQuery, {
+    locale: normalizeLocale(locale),
+  });
+}
+
+export async function getArtistsPage(locale: Locale): Promise<ArtistsPage | null> {
+  if (!sanityClient) return null;
+
+  return sanityClient.fetch(artistsPageQuery, { locale: normalizeLocale(locale) });
 }

@@ -11,6 +11,7 @@ import type { Locale } from "@/i18n/routing";
 import { getEventLabels } from "@/lib/event-labels";
 import { splitEvents } from "@/lib/events";
 import {
+  getAboutPage,
   getArtists,
   getEvents,
   getGalleries,
@@ -53,12 +54,13 @@ export default async function HomePage({ params }: HomePageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations();
-  const [artists, symposiums, galleries, events, eventLabels] = await Promise.all([
+  const [artists, symposiums, galleries, events, eventLabels, aboutPage] = await Promise.all([
     getArtists(locale),
     getSymposiums(locale),
     getGalleries(locale),
     getEvents(locale),
     getEventLabels(locale),
+    getAboutPage(locale),
   ]);
   const { upcoming } = splitEvents(events, locale);
 
@@ -91,12 +93,13 @@ export default async function HomePage({ params }: HomePageProps) {
               {t("home.aboutEyebrow")}
             </p>
             <p className="mt-6 font-serif text-3xl leading-[1.2] md:text-[2.6rem]">
-              {t("about.body")}
+              {aboutPage?.homeSummary}
             </p>
           </div>
           <div className="flex flex-col gap-5 leading-8 text-muted lg:col-span-4 lg:col-start-9 lg:pt-12">
-            <p>{t("about.practice")}</p>
-            <p>{t("about.care")}</p>
+            {aboutPage?.homeHighlights.map((highlight, index) => (
+              <p key={index}>{highlight.text}</p>
+            ))}
             <Link
               className="mt-2 inline-flex items-center gap-2 self-start border-b border-foreground pb-1 text-sm text-foreground transition hover:border-accent hover:text-accent"
               href="/about"
