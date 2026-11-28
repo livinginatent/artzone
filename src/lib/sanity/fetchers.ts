@@ -26,6 +26,7 @@ import type {
   Gallery,
   GallerySummary,
   Symposium,
+  SymposiumDetail,
 } from "@/types/content";
 import type { Locale } from "@/i18n/routing";
 
@@ -67,15 +68,10 @@ export async function getSymposiums(locale: Locale): Promise<Symposium[]> {
 export async function getSymposiumBySlug(
   slug: string,
   locale: Locale,
-): Promise<Symposium | null> {
+): Promise<SymposiumDetail | null> {
   const safeLocale = normalizeLocale(locale);
 
-  if (!sanityClient) {
-    return (
-      sampleSymposiums[safeLocale].find((symposium) => symposium.slug === slug) ??
-      null
-    );
-  }
+  if (!sanityClient) return null;
 
   return sanityClient.fetch(symposiumBySlugQuery, { slug, locale: safeLocale });
 }

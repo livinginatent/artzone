@@ -31,30 +31,37 @@ export const artistBySlugQuery = `*[_type == "artist" && slug.current == $slug][
   "artworks": ${artistArtworksQuery}
 }`;
 
-export const symposiumsQuery = `*[_type == "symposium"] | order(date desc) {
-  "title": ${localized("title")},
+const symposiumSummaryFields = `"title": ${localized("title")},
   "slug": slug.current,
+  edition,
   date,
+  endDate,
   "location": ${localized("location")},
   "description": ${localized("description")},
   "coverImage": coverImage.asset->url,
-  "artists": artists[]->{
-    "name": ${localized("name")},
-    "slug": slug.current
-  }
+  "coverWidth": coverImage.asset->metadata.dimensions.width,
+  "coverHeight": coverImage.asset->metadata.dimensions.height,
+  "coverLqip": coverImage.asset->metadata.lqip`;
+
+export const symposiumsQuery = `*[_type == "symposium"] | order(date desc) {
+  ${symposiumSummaryFields}
 }`;
 
+// Participants are plain names; any name matching an artist profile links to it.
 export const symposiumBySlugQuery = `*[_type == "symposium" && slug.current == $slug][0] {
-  "title": ${localized("title")},
-  "slug": slug.current,
-  date,
-  "location": ${localized("location")},
-  "description": ${localized("description")},
-  "coverImage": coverImage.asset->url,
-  "artists": artists[]->{
+  ${symposiumSummaryFields},
+  "body": ${localized("body")},
+  "participants": coalesce(participants, []),
+  "artists": coalesce(artists[]->{
     "name": ${localized("name")},
+    "nameAz": name.az,
     "slug": slug.current
-  }
+  }, []) + *[_type == "artist" && name.az in coalesce(^.participants, [])]{
+    "name": ${localized("name")},
+    "nameAz": name.az,
+    "slug": slug.current
+  },
+  "links": coalesce(links[]{ label, url }, [])
 }`;
 
 export const eventsQuery = `*[_type == "event"] | order(date asc) {

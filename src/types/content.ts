@@ -24,11 +24,22 @@ export type Artist = {
 export type Symposium = {
   title: string;
   slug: string;
+  edition?: number;
   date: string;
-  location: string;
-  description: string;
+  endDate?: string;
+  location?: string;
+  description?: string;
   coverImage?: string;
-  artists: Pick<Artist, "name" | "slug">[];
+  coverWidth?: number;
+  coverHeight?: number;
+  coverLqip?: string;
+};
+
+export type SymposiumDetail = Symposium & {
+  body?: PortableTextBlock[];
+  participants: string[];
+  artists: { name: string; nameAz: string; slug: string }[];
+  links: { label?: string; url: string }[];
 };
 
 export type EventCategory =

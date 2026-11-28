@@ -73,7 +73,8 @@
     "empty": "Hazırda bu bölmə üçün məzmun əlavə olunmayıb."
   },
   "symposium": {
-    "artists": "İştirak edən rəssamlar"
+    "artists": "İştirak edən rəssamlar",
+    "press": "Mətbuatda"
   },
   "artist": {
     "bio": "Bioqrafiya",

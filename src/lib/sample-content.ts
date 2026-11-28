@@ -48,7 +48,6 @@ export const sampleSymposiums: Record<"az" | "en", Symposium[]> = {
       location: "Qobustan, Azərbaycan",
       description: "Daş, səs və landşaft ətrafında beş günlük yaradıcılıq görüşü.",
       coverImage: "/images/symposium-gobustan.svg",
-      artists: [{ name: "Nigar Nərimanbəyova", slug: "nigar-narimanbeyova" }],
     },
     {
       title: "Bakı Kağız Simpoziumu",
@@ -57,7 +56,6 @@ export const sampleSymposiums: Record<"az" | "en", Symposium[]> = {
       location: "Bakı, Azərbaycan",
       description: "Kağız, kitab və arxiv düşüncəsinə həsr olunmuş proqram.",
       coverImage: "/images/symposium-paper.svg",
-      artists: [{ name: "Rəşad Ələkbərov", slug: "rashad-alakbarov" }],
     },
   ],
   en: [
@@ -68,7 +66,6 @@ export const sampleSymposiums: Record<"az" | "en", Symposium[]> = {
       location: "Gobustan, Azerbaijan",
       description: "A five day working encounter around stone, sound, and landscape.",
       coverImage: "/images/symposium-gobustan.svg",
-      artists: [{ name: "Nigar Narimanbayova", slug: "nigar-narimanbeyova" }],
     },
     {
       title: "Baku Paper Symposium",
@@ -77,7 +74,6 @@ export const sampleSymposiums: Record<"az" | "en", Symposium[]> = {
       location: "Baku, Azerbaijan",
       description: "A program devoted to paper, books, and archival thinking.",
       coverImage: "/images/symposium-paper.svg",
-      artists: [{ name: "Rashad Alakbarov", slug: "rashad-alakbarov" }],
     },
   ],
 };

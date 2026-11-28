@@ -47,7 +47,7 @@ export function HomeSymposiums({
 
         <div className="mt-12 grid gap-12 md:mt-16 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
           <Link className="group block" href={`/symposiums/${latest.slug}`}>
-            <div className="relative aspect-[4/3] overflow-hidden bg-[#2b251f]">
+            <div className="relative aspect-[3/4] overflow-hidden bg-[#2b251f]">
               {latest.coverImage ? (
                 <Image
                   alt=""

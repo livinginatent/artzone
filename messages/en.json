@@ -73,7 +73,8 @@
     "empty": "No content has been added to this section yet."
   },
   "symposium": {
-    "artists": "Participating artists"
+    "artists": "Participating artists",
+    "press": "In the press"
   },
   "artist": {
     "bio": "Biography",
