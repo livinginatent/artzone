@@ -70,6 +70,6 @@ versa. Fix obvious Azerbaijani typos and tell the user which ones you changed.
 
 - **Studio deploy:** the Studio is hosted separately. Schema changes only reach editors
   after `npx sanity deploy`, which changes the live Studio, so ask before running it.
-- **Cache delay:** pages with `revalidate = 3600` can show edits up to an hour late.
+- **Cache delay:** every Sanity-backed page sets `export const revalidate = 60`, so edits show within about a minute. A new page that reads Sanity must set it too, or it is built once at deploy and never refreshes.
 - **Local env:** `.env.local` holds the project ID (`q65sv7lf`), the dataset (`production`)
   and a token. Never print the token or give it a `NEXT_PUBLIC_` name.

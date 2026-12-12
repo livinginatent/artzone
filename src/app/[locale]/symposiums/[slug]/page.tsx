@@ -9,7 +9,7 @@ import type { Locale } from "@/i18n/routing";
 import { formatDateRange } from "@/lib/dates";
 import { getSymposiumBySlug, getSymposiums } from "@/lib/sanity/fetchers";
 
-export const revalidate = 3600;
+export const revalidate = 60;
 
 type SymposiumPageProps = {
   params: Promise<{ locale: Locale; slug: string }>;

@@ -7,7 +7,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import type { Locale } from "@/i18n/routing";
 import { getAboutPage } from "@/lib/sanity/fetchers";
 
-export const revalidate = 3600;
+export const revalidate = 60;
 
 type AboutPageProps = {
   params: Promise<{ locale: Locale }>;

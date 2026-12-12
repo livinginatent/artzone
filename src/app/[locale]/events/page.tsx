@@ -10,8 +10,8 @@ import { getEventLabels } from "@/lib/event-labels";
 import { splitEvents } from "@/lib/events";
 import { getEvents } from "@/lib/sanity/fetchers";
 
-// Re-render hourly so events move from "upcoming" to "past" without a rebuild.
-export const revalidate = 3600;
+// Re-render every minute so Studio edits show up and events move from "upcoming" to "past" without a rebuild.
+export const revalidate = 60;
 
 type EventsPageProps = {
   params: Promise<{ locale: Locale }>;

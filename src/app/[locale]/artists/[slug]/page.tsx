@@ -8,6 +8,9 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import type { Locale } from "@/i18n/routing";
 import { getArtistBySlug, getArtists } from "@/lib/sanity/fetchers";
 
+// Re-fetch from Sanity at most once a minute so Studio edits show up without a redeploy.
+export const revalidate = 60;
+
 type ArtistPageProps = {
   params: Promise<{ locale: Locale; slug: string }>;
 };

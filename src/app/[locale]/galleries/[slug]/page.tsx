@@ -9,6 +9,9 @@ import { Container } from "@/components/ui/container";
 import type { Locale } from "@/i18n/routing";
 import { getGalleries, getGalleryBySlug } from "@/lib/sanity/fetchers";
 
+// Re-fetch from Sanity at most once a minute so Studio edits show up without a redeploy.
+export const revalidate = 60;
+
 type GalleryPageProps = {
   params: Promise<{ locale: Locale; slug: string }>;
 };

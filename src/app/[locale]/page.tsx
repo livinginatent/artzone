@@ -18,8 +18,8 @@ import {
   getSymposiums,
 } from "@/lib/sanity/fetchers";
 
-// Re-render hourly so the "coming up" list stays current without a rebuild.
-export const revalidate = 3600;
+// Re-render every minute so Studio edits and the "coming up" list stay current without a rebuild.
+export const revalidate = 60;
 
 type HomePageProps = {
   params: Promise<{ locale: Locale }>;
