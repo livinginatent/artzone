@@ -99,7 +99,8 @@ export const galleryBySlugQuery = `*[_type == "gallery" && slug.current == $slug
   "description": ${localized("description")},
   "facts": coalesce(facts[], [])[]{
     "label": ${localized("label")},
-    "value": ${localized("value")}
+    "value": ${localized("value")},
+    url
   },
   "artworks": coalesce(artworks[], [])[]{
     "title": ${localized("title")},

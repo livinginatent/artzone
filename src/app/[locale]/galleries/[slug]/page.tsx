@@ -162,7 +162,18 @@ export default async function GalleryPage({ params }: GalleryPageProps) {
                       {fact.label}
                     </dt>
                     <dd className="mt-2 font-serif text-2xl leading-tight">
-                      {fact.value}
+                      {fact.url ? (
+                        <a
+                          className="underline decoration-line underline-offset-4 transition hover:text-accent"
+                          href={fact.url}
+                          rel="noopener noreferrer"
+                          target={fact.url.startsWith("http") ? "_blank" : undefined}
+                        >
+                          {fact.value}
+                        </a>
+                      ) : (
+                        fact.value
+                      )}
                     </dd>
                   </div>
                 ))}

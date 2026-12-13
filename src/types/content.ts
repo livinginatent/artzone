@@ -73,6 +73,7 @@ export type GalleryArtwork = Artwork & {
 export type GalleryFact = {
   label: string;
   value: string;
+  url?: string;
 };
 
 export type GallerySummary = {
