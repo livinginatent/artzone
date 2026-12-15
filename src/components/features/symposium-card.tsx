@@ -46,7 +46,6 @@ export function SymposiumCard({
           <h2 className="mt-4 font-serif text-3xl font-medium leading-tight">
             {symposium.title}
           </h2>
-          <p className="mt-3 text-sm text-accent">{symposium.location}</p>
         </div>
         {symposium.description ? (
           <p className="mt-6 line-clamp-3 leading-7 text-muted">{symposium.description}</p>
