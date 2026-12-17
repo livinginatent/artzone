@@ -3,6 +3,7 @@ import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
+import { GalleryCollection } from "@/components/features/gallery-collection";
 import { Container } from "@/components/ui/container";
 import { RichText } from "@/components/ui/rich-text";
 import type { Locale } from "@/i18n/routing";
@@ -42,9 +43,11 @@ export async function generateMetadata({
 export default async function SymposiumPage({ params }: SymposiumPageProps) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
-  const [t, tLists, symposium] = await Promise.all([
+  const [t, tLists, tArtist, tGallery, symposium] = await Promise.all([
     getTranslations("symposium"),
     getTranslations("lists"),
+    getTranslations("artist"),
+    getTranslations("gallery"),
     getSymposiumBySlug(slug, locale),
   ]);
 
@@ -157,6 +160,22 @@ export default async function SymposiumPage({ params }: SymposiumPageProps) {
           ) : null}
         </article>
       </div>
+
+      {symposium.gallery.length > 0 ? (
+        <section className="mt-24 md:mt-32">
+          <GalleryCollection
+            artworks={symposium.gallery}
+            closeLabel={tArtist("closeLightbox")}
+            emptyMessage=""
+            enlargeLabel={tGallery("enlarge")}
+            heading={t("photos")}
+            nextLabel={tArtist("nextArtwork")}
+            previousLabel={tArtist("previousArtwork")}
+            viewLabel={t("viewPhoto")}
+            worksLabel={t("photosCount", { count: symposium.gallery.length })}
+          />
+        </section>
+      ) : null}
     </Container>
   );
 }

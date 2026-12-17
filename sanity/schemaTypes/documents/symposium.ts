@@ -74,6 +74,27 @@ export const symposium = defineType({
       options: { hotspot: true },
     }),
     defineField({
+      name: "gallery",
+      title: "Photos",
+      description: "Photos from the week: the artists at work, outings, finished paintings. Shown as a gallery on the symposium page.",
+      type: "array",
+      of: [
+        defineArrayMember({
+          type: "image",
+          options: { hotspot: true },
+          fields: [
+            defineField({
+              name: "caption",
+              title: "Caption",
+              description: "Optional.",
+              type: "optionalLocaleString",
+            }),
+          ],
+        }),
+      ],
+      options: { layout: "grid" },
+    }),
+    defineField({
       name: "participants",
       title: "Participants",
       description:

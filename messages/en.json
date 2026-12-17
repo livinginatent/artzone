@@ -74,7 +74,10 @@
   },
   "symposium": {
     "artists": "Participating artists",
-    "press": "In the press"
+    "press": "In the press",
+    "photos": "Photos from the week",
+    "photosCount": "{count, plural, one {# photo} other {# photos}}",
+    "viewPhoto": "View photo"
   },
   "artist": {
     "bio": "Biography",

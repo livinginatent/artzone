@@ -74,7 +74,10 @@
   },
   "symposium": {
     "artists": "İştirak edən rəssamlar",
-    "press": "Mətbuatda"
+    "press": "Mətbuatda",
+    "photos": "Həftədən fotolar",
+    "photosCount": "{count, plural, one {# foto} other {# foto}}",
+    "viewPhoto": "Fotoya bax"
   },
   "artist": {
     "bio": "Bioqrafiya",

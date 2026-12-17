@@ -61,7 +61,14 @@ export const symposiumBySlugQuery = `*[_type == "symposium" && slug.current == $
     "nameAz": name.az,
     "slug": slug.current
   },
-  "links": coalesce(links[]{ label, url }, [])
+  "links": coalesce(links[]{ label, url }, []),
+  "gallery": coalesce(gallery[]{
+    "title": ${localized("caption")},
+    "image": asset->url,
+    "width": asset->metadata.dimensions.width,
+    "height": asset->metadata.dimensions.height,
+    "lqip": asset->metadata.lqip
+  }, [])
 }`;
 
 export const eventsQuery = `*[_type == "event"] | order(date asc) {

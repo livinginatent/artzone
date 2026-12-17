@@ -40,6 +40,7 @@ export type SymposiumDetail = Symposium & {
   participants: string[];
   artists: { name: string; nameAz: string; slug: string }[];
   links: { label?: string; url: string }[];
+  gallery: GalleryArtwork[];
 };
 
 export type EventCategory =
