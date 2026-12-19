@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArtistBento } from "@/components/features/artist-bento";
 import { EventRow } from "@/components/features/event-row";
 import { GalleryCard } from "@/components/features/gallery-card";
+import { HomeAbout } from "@/components/features/home-about";
 import { HomeHero } from "@/components/features/home-hero";
 import { HomeIndex } from "@/components/features/home-index";
 import { HomeSymposiums } from "@/components/features/home-symposiums";
@@ -15,6 +16,7 @@ import {
   getArtists,
   getEvents,
   getGalleries,
+  getHomePage,
   getSymposiums,
 } from "@/lib/sanity/fetchers";
 
@@ -54,13 +56,14 @@ export default async function HomePage({ params }: HomePageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations();
-  const [artists, symposiums, galleries, events, eventLabels, aboutPage] = await Promise.all([
+  const [artists, symposiums, galleries, events, eventLabels, aboutPage, homePage] = await Promise.all([
     getArtists(locale),
     getSymposiums(locale),
     getGalleries(locale),
     getEvents(locale),
     getEventLabels(locale),
     getAboutPage(locale),
+    getHomePage(locale),
   ]);
   const { upcoming } = splitEvents(events, locale);
 
@@ -74,42 +77,28 @@ export default async function HomePage({ params }: HomePageProps) {
         title={t("home.title")}
       />
 
-      <Container className="relative z-10 mt-12 md:-mt-14">
+      <Container className="relative z-10 mt-5 sm:mt-8 lg:-mt-14">
         <HomeIndex
           items={[
-            { href: "/galleries", title: t("nav.galleries"), text: t("home.index.galleries") },
-            { href: "/symposiums", title: t("nav.symposiums"), text: t("home.index.symposiums") },
-            { href: "/events", title: t("nav.events"), text: t("home.index.events") },
-            { href: "/artists", title: t("nav.artists"), text: t("home.index.artists") },
+            { href: "/galleries", title: t("nav.galleries"), text: homePage?.indexGalleries },
+            { href: "/symposiums", title: t("nav.symposiums"), text: homePage?.indexSymposiums },
+            { href: "/events", title: t("nav.events"), text: homePage?.indexEvents },
+            { href: "/artists", title: t("nav.artists"), text: homePage?.indexArtists },
           ]}
           label={t("home.explore")}
         />
       </Container>
 
-      <Container className="py-20 md:py-28">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-7">
-            <p className="text-xs font-medium eyebrow text-accent">
-              {t("home.aboutEyebrow")}
-            </p>
-            <p className="mt-6 font-serif text-3xl leading-snug md:text-4xl">
-              {aboutPage?.homeSummary}
-            </p>
-          </div>
-          <div className="flex flex-col gap-5 leading-8 text-muted lg:col-span-4 lg:col-start-9 lg:pt-12">
-            {aboutPage?.homeHighlights.map((highlight, index) => (
-              <p key={index}>{highlight.text}</p>
-            ))}
-            <Link
-              className="mt-2 inline-flex items-center gap-2 self-start border-b border-foreground pb-1 text-sm text-foreground transition hover:border-accent hover:text-accent"
-              href="/about"
-            >
-              {t("home.aboutLink")}
-              <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-        </div>
-      </Container>
+      {aboutPage?.homeSummary ? (
+        <HomeAbout
+          eyebrow={t("home.aboutEyebrow")}
+          figures={homePage?.aboutFigures ?? []}
+          figuresLabel={homePage?.aboutFiguresLabel}
+          highlights={aboutPage.homeHighlights}
+          linkLabel={t("home.aboutLink")}
+          summary={aboutPage.homeSummary}
+        />
+      ) : null}
 
       {galleries.length > 0 ? (
         <Container className="pb-20 md:pb-28">
@@ -182,13 +171,15 @@ export default async function HomePage({ params }: HomePageProps) {
 
       {artists.length > 0 ? (
         <Container className="pb-20 md:pb-28">
-          <SectionHeader
-            href="/artists"
-            linkLabel={t("home.artistsLink")}
-            title={t("lists.artists")}
-          />
-          <div className="mt-10">
-            <ArtistBento artists={artists.slice(0, 3)} cta={t("lists.viewArtist")} />
+          <h2 className="font-serif text-4xl font-medium leading-none md:text-6xl">
+            {t("lists.artists")}
+          </h2>
+          <div className="mt-8 md:mt-10">
+            <ArtistBento
+              allLabel={t("home.artistsLink")}
+              artists={artists}
+              cta={t("lists.viewArtist")}
+            />
           </div>
         </Container>
       ) : null}

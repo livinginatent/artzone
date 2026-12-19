@@ -9,6 +9,7 @@ import {
   galleriesPageQuery,
   galleriesQuery,
   galleryBySlugQuery,
+  homePageQuery,
   symposiumBySlugQuery,
   symposiumsQuery,
 } from "./queries";
@@ -20,6 +21,7 @@ import type {
   GalleriesPage,
   Gallery,
   GallerySummary,
+  HomePage,
   Symposium,
   SymposiumDetail,
 } from "@/types/content";
@@ -92,6 +94,12 @@ export async function getGalleryBySlug(
   if (!sanityClient) return null;
 
   return sanityClient.fetch(galleryBySlugQuery, { slug, locale: safeLocale });
+}
+
+export async function getHomePage(locale: Locale): Promise<HomePage | null> {
+  if (!sanityClient) return null;
+
+  return sanityClient.fetch(homePageQuery, { locale: normalizeLocale(locale) });
 }
 
 export async function getAboutPage(locale: Locale): Promise<AboutPage | null> {

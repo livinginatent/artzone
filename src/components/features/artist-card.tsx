@@ -1,13 +1,15 @@
 import Image from "next/image";
+import { ArtistMonogram } from "@/components/ui/artist-monogram";
 import { Link } from "@/i18n/navigation";
 import type { Artist } from "@/types/content";
 
 type ArtistCardProps = {
   artist: Artist;
   cta: string;
+  index?: number;
 };
 
-export function ArtistCard({ artist, cta }: ArtistCardProps) {
+export function ArtistCard({ artist, cta, index }: ArtistCardProps) {
   return (
     <article className="group border-t border-line pt-5">
       <div className="relative mb-5 aspect-[4/5] overflow-hidden bg-surface">
@@ -20,7 +22,7 @@ export function ArtistCard({ artist, cta }: ArtistCardProps) {
             src={artist.profileImage}
           />
         ) : (
-          <div className="h-full w-full bg-[linear-gradient(135deg,#efe4d2,#d9c4a6)]" />
+          <ArtistMonogram index={index} name={artist.name} />
         )}
       </div>
       <h2 className="font-serif text-3xl font-medium">{artist.name}</h2>

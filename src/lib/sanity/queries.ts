@@ -125,6 +125,18 @@ export const galleryBySlugQuery = `*[_type == "gallery" && slug.current == $slug
   mapUrl
 }`;
 
+export const homePageQuery = `*[_id == "homePage"][0] {
+  "indexGalleries": ${localized("indexGalleries")},
+  "indexSymposiums": ${localized("indexSymposiums")},
+  "indexEvents": ${localized("indexEvents")},
+  "indexArtists": ${localized("indexArtists")},
+  "aboutFiguresLabel": ${localized("aboutFiguresLabel")},
+  "aboutFigures": coalesce(aboutFigures[], [])[]{
+    "label": ${localized("label")},
+    "value": ${localized("value")}
+  }
+}`;
+
 export const aboutPageQuery = `*[_id == "aboutPage"][0] {
   "eyebrow": ${localized("eyebrow")},
   "title": ${localized("title")},

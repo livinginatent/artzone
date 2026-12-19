@@ -1,7 +1,7 @@
 import type { StructureResolver } from "sanity/structure";
 
 /** Page documents that exist exactly once, with a fixed document ID. */
-export const singletonTypes = ["aboutPage", "galleriesPage", "artistsPage"];
+export const singletonTypes = ["homePage", "aboutPage", "galleriesPage", "artistsPage"];
 
 export const structure: StructureResolver = (S) =>
   S.list()
@@ -13,6 +13,10 @@ export const structure: StructureResolver = (S) =>
           S.list()
             .title("Pages")
             .items([
+              S.listItem()
+                .title("Homepage")
+                .id("homePage")
+                .child(S.document().schemaType("homePage").documentId("homePage")),
               S.listItem()
                 .title("About page")
                 .id("aboutPage")

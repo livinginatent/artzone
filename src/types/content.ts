@@ -97,6 +97,15 @@ export type Gallery = GallerySummary & {
   mapUrl?: string;
 };
 
+export type HomePage = {
+  indexGalleries?: string;
+  indexSymposiums?: string;
+  indexEvents?: string;
+  indexArtists?: string;
+  aboutFiguresLabel?: string;
+  aboutFigures: { label?: string; value?: string }[];
+};
+
 export type AboutPage = {
   eyebrow?: string;
   title?: string;

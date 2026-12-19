@@ -1,81 +1,118 @@
 import Image from "next/image";
+import { ArtistMonogram } from "@/components/ui/artist-monogram";
 import { Link } from "@/i18n/navigation";
 import type { Artist } from "@/types/content";
 
 type ArtistBentoProps = {
+  allLabel: string;
   artists: Artist[];
   cta: string;
 };
 
-function ArtistImage({ artist, sizes }: { artist: Artist; sizes: string }) {
-  return artist.profileImage ? (
-    <Image
-      alt={artist.name}
-      className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-      fill
-      sizes={sizes}
-      src={artist.profileImage}
-    />
-  ) : (
-    <div className="h-full w-full bg-[linear-gradient(135deg,#efe4d2,#caa77f_48%,#7f351e)]" />
-  );
-}
+const big = "col-span-2 row-span-2";
+const wide = "col-span-2";
+const small = "";
 
-export function ArtistBento({ artists, cta }: ArtistBentoProps) {
-  const [featured, ...supporting] = artists;
+/**
+ * Tile sizes by number of artists, plus the closing "all artists" tile. Every layout
+ * fills its rows exactly in both the 2-column (mobile) and 4-column (desktop) grid.
+ */
+const layouts: { tiles: string[]; all: string }[] = [
+  { tiles: [big], all: "col-span-2 lg:row-span-2" },
+  { tiles: [big, wide], all: wide },
+  { tiles: [big, small, small], all: wide },
+  { tiles: [big, small, small, small], all: small },
+  { tiles: [big, small, small, small, small], all: "col-span-2 lg:col-span-4" },
+  { tiles: [big, small, small, wide, small, wide], all: small },
+  { tiles: [big, small, small, small, small, small, wide], all: small },
+];
 
-  if (!featured) return null;
+export function ArtistBento({ allLabel, artists, cta }: ArtistBentoProps) {
+  if (artists.length === 0) return null;
+
+  // Artists with a portrait lead, so the large tile shows a photo whenever there is one.
+  const featured = [
+    ...artists.filter((artist) => artist.profileImage),
+    ...artists.filter((artist) => !artist.profileImage),
+  ].slice(0, layouts.length);
+  const layout = layouts[featured.length - 1];
 
   return (
-    <div
-      className={`grid gap-5 ${supporting.length > 0 ? "lg:grid-cols-[1.25fr_0.75fr]" : ""}`}
-    >
-      <Link
-        className="group relative min-h-[34rem] overflow-hidden bg-foreground text-surface"
-        href={`/artists/${featured.slug}`}
-      >
-        <ArtistImage artist={featured} sizes="(min-width: 1024px) 58vw, 100vw" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(31,27,22,0.08),rgba(31,27,22,0.76))]" />
-        <div className="absolute inset-x-0 bottom-0 p-7 md:p-9">
-          <p className="mb-4 text-xs eyebrow text-sand">
-            {cta}
-          </p>
-          <h3 className="max-w-xl font-serif text-5xl font-medium leading-none md:text-7xl">
-            {featured.name}
-          </h3>
-          <p className="mt-5 max-w-xl text-sm leading-7 text-linen">
-            {typeof featured.bio === "string" ? featured.bio : ""}
-          </p>
-        </div>
-      </Link>
-      <div className="grid gap-5">
-        {supporting.slice(0, 2).map((artist, index) => (
-          <Link
-            className={`group grid overflow-hidden border border-line bg-surface md:grid-cols-2 ${
-              index === 1 ? "md:[&>*:first-child]:order-2" : ""
-            }`}
-            href={`/artists/${artist.slug}`}
-            key={artist.slug}
+    <ul className="grid auto-rows-[minmax(10rem,44vw)] grid-flow-dense grid-cols-2 gap-3 sm:auto-rows-[17rem] lg:auto-rows-[16rem] lg:grid-cols-4">
+      {featured.map((artist, index) => {
+        const size = layout.tiles[index];
+        const isBig = size === big;
+
+        return (
+          <li className={size} key={artist.slug}>
+            <Link
+              className="group flex h-full flex-col overflow-hidden bg-surface"
+              href={`/artists/${artist.slug}`}
+            >
+              <span className="relative min-h-0 flex-1 overflow-hidden">
+                {artist.profileImage ? (
+                  <Image
+                    alt=""
+                    className="object-cover transition-transform duration-250 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                    fill
+                    sizes={
+                      size === small
+                        ? "(min-width: 1152px) 270px, (min-width: 1024px) 25vw, 50vw"
+                        : "(min-width: 1152px) 540px, (min-width: 1024px) 50vw, 100vw"
+                    }
+                    src={artist.profileImage}
+                  />
+                ) : (
+                  <ArtistMonogram
+                    className={isBig ? "text-9xl" : "text-6xl sm:text-8xl"}
+                    index={index}
+                    name={artist.name}
+                  />
+                )}
+              </span>
+              <span
+                className={`flex items-end justify-between gap-3 text-foreground ${
+                  isBig ? "p-5 sm:p-6" : "p-3 sm:p-4"
+                }`}
+              >
+                <span className="min-w-0">
+                  <span
+                    className={`block font-serif font-medium leading-tight ${
+                      isBig ? "text-3xl sm:text-4xl" : "text-lg sm:text-2xl"
+                    }`}
+                  >
+                    {artist.name}
+                  </span>
+                  {isBig ? <span className="mt-2 block text-sm text-accent">{cta}</span> : null}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className={`text-accent transition-transform duration-200 ease-out group-hover:translate-x-1 ${
+                    isBig ? "" : "hidden sm:block"
+                  }`}
+                >
+                  →
+                </span>
+              </span>
+            </Link>
+          </li>
+        );
+      })}
+
+      <li className={`surface-dark ${layout.all}`}>
+        <Link
+          className="group flex h-full flex-col justify-between bg-foreground p-5 text-surface transition-colors duration-200 ease-out hover:bg-accent active:bg-ink-raised sm:p-6"
+          href="/artists"
+        >
+          <span
+            aria-hidden="true"
+            className="self-end text-2xl leading-none transition-transform duration-200 ease-out group-hover:translate-x-1"
           >
-            <div className="relative min-h-64 overflow-hidden bg-line">
-              <ArtistImage artist={artist} sizes="(min-width: 1024px) 22vw, 50vw" />
-            </div>
-            <div className="flex min-h-64 flex-col justify-between p-6">
-              <p className="text-xs eyebrow text-accent">
-                {cta}
-              </p>
-              <div>
-                <h3 className="font-serif text-4xl font-medium leading-none">
-                  {artist.name}
-                </h3>
-                <p className="mt-4 line-clamp-3 text-sm leading-6 text-muted">
-                  {typeof artist.bio === "string" ? artist.bio : ""}
-                </p>
-              </div>
-            </div>
-          </Link>
-        ))}
-      </div>
-    </div>
+            →
+          </span>
+          <span className="font-serif text-2xl font-medium leading-none sm:text-4xl">{allLabel}</span>
+        </Link>
+      </li>
+    </ul>
   );
 }

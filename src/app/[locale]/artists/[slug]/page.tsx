@@ -3,6 +3,7 @@ import { PortableText } from "@portabletext/react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { ArtistArtworkGrid } from "@/components/features/artist-artwork-grid";
+import { ArtistMonogram } from "@/components/ui/artist-monogram";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import type { Locale } from "@/i18n/routing";
@@ -57,7 +58,7 @@ export default async function ArtistPage({ params }: ArtistPageProps) {
                 src={artist.profileImage}
               />
             ) : (
-              <div className="h-full w-full bg-[linear-gradient(135deg,#efe4d2,#caa77f_48%,#7f351e)]" />
+              <ArtistMonogram name={artist.name} />
             )}
           </div>
 
