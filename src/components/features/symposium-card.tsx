@@ -23,7 +23,7 @@ export function SymposiumCard({
         {symposium.coverImage ? (
           <Image
             alt={symposium.title}
-            className="object-cover transition duration-500 group-hover:scale-[1.03]"
+            className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
             fill
             sizes={variant === "home" ? "(min-width: 768px) 42vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
             src={symposium.coverImage}
@@ -34,7 +34,7 @@ export function SymposiumCard({
             aria-hidden="true"
             className="absolute inset-0 flex items-center justify-center bg-foreground text-surface"
           >
-            <span className="font-serif text-[9rem] font-medium leading-none text-[#c9a68b]">
+            <span className="font-serif text-[9rem] font-medium leading-none text-tan">
               {symposium.edition ?? new Date(symposium.date).getUTCFullYear()}
             </span>
           </div>
@@ -42,7 +42,7 @@ export function SymposiumCard({
       </div>
       <div className="flex flex-col justify-between p-6 md:p-8">
         <div>
-          <p className="text-xs uppercase tracking-[0.24em] text-muted">{date}</p>
+          <p className="text-xs eyebrow text-muted">{date}</p>
           <h2 className="mt-4 font-serif text-3xl font-medium leading-tight">
             {symposium.title}
           </h2>

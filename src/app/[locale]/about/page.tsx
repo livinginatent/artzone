@@ -43,14 +43,14 @@ export default async function AboutPage({ params }: AboutPageProps) {
         {page.facts.length > 0 ? (
           <aside className="lg:sticky lg:top-10 lg:col-span-4 lg:self-start lg:pr-6">
             {page.factsLabel ? (
-              <p className="text-xs font-medium uppercase tracking-[0.32em] text-accent">
+              <p className="text-xs font-medium eyebrow text-accent">
                 {page.factsLabel}
               </p>
             ) : null}
             <dl className="mt-6 border-t border-foreground">
               {page.facts.map((fact, index) => (
                 <div className="border-b border-line py-5" key={index}>
-                  <dt className="text-xs uppercase tracking-[0.2em] text-muted">
+                  <dt className="text-xs eyebrow text-muted">
                     {fact.label}
                   </dt>
                   <dd className="mt-2 font-serif text-xl leading-snug text-foreground">
@@ -73,7 +73,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
             {page.closing}
           </p>
           {page.signature ? (
-            <footer className="mt-6 text-xs font-medium uppercase tracking-[0.32em] text-accent">
+            <footer className="mt-6 text-xs font-medium eyebrow text-accent">
               {page.signature}
             </footer>
           ) : null}

@@ -41,11 +41,11 @@ export function ArtistArtworkGrid({
     <>
       <section className="mt-16 md:mt-20">
         <div className="flex items-end justify-between gap-4 border-b border-line pb-4">
-          <h2 className="text-sm uppercase tracking-[0.28em] text-accent">
+          <h2 className="text-sm eyebrow text-accent">
             {heading}
           </h2>
           {worksLabel ? (
-            <p className="text-xs uppercase tracking-[0.22em] text-muted">
+            <p className="text-xs eyebrow text-muted">
               {worksLabel}
             </p>
           ) : null}
@@ -64,7 +64,7 @@ export function ArtistArtworkGrid({
                   <article
                     className={`group overflow-hidden border border-line bg-surface transition ${
                       isClickable
-                        ? "cursor-pointer hover:border-accent/35 hover:shadow-[0_18px_40px_-28px_rgba(31,27,22,0.45)]"
+                        ? "cursor-pointer hover:border-accent/35"
                         : ""
                     }`}
                     key={artwork.image ?? `artwork-${index}`}
@@ -83,7 +83,7 @@ export function ArtistArtworkGrid({
                         <div className="relative aspect-[4/5] overflow-hidden bg-line">
                           <Image
                             alt={artwork.title || "Artwork"}
-                            className="object-cover transition duration-500 group-hover:scale-[1.03]"
+                            className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                             fill
                             sizes="(min-width: 1280px) 30vw, (min-width: 640px) 45vw, 100vw"
                             src={artwork.image!}

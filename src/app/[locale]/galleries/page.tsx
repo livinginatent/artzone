@@ -52,7 +52,7 @@ export default async function GalleriesPage({ params }: GalleriesPageProps) {
           {hasBuyBox ? (
             <aside className="self-start border border-line bg-surface p-7 lg:col-span-4 lg:col-start-9">
               {page?.buyTitle ? (
-                <p className="text-xs font-medium uppercase tracking-[0.32em] text-accent">
+                <p className="text-xs font-medium eyebrow text-accent">
                   {page.buyTitle}
                 </p>
               ) : null}

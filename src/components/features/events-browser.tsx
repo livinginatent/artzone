@@ -80,7 +80,7 @@ export function EventsBrowser({
       {months.length > 0 ? (
         months.map((month) => (
           <section className="mt-12" key={month.key}>
-            <h3 className="border-b border-foreground pb-3 text-xs font-medium uppercase tracking-[0.3em] text-foreground">
+            <h3 className="border-b border-foreground pb-3 text-xs font-medium eyebrow text-foreground">
               {month.label}
             </h3>
             {month.events.map((event) => (

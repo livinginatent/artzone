@@ -14,7 +14,7 @@ export function ArtistCard({ artist, cta }: ArtistCardProps) {
         {artist.profileImage ? (
           <Image
             alt={artist.name}
-            className="object-cover transition duration-500 group-hover:scale-[1.03]"
+            className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
             fill
             sizes="(min-width: 768px) 33vw, 100vw"
             src={artist.profileImage}

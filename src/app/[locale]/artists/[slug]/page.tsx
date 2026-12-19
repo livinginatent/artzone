@@ -40,7 +40,7 @@ export default async function ArtistPage({ params }: ArtistPageProps) {
 
       <section className="mt-14 overflow-hidden border border-line bg-surface shadow-[0_24px_60px_-40px_rgba(31,27,22,0.35)]">
         <div className="border-b border-line/70 bg-[linear-gradient(135deg,#fffaf2,#f3eadc)] px-6 py-4 md:px-8">
-          <h2 className="text-sm uppercase tracking-[0.28em] text-accent">
+          <h2 className="text-sm eyebrow text-accent">
             {t("bio")}
           </h2>
         </div>

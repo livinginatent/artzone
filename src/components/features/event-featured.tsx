@@ -24,7 +24,7 @@ export function EventFeatured({ event, labels, nextUp }: EventFeaturedProps) {
             src={event.image}
           />
         ) : null}
-        <span className="absolute left-5 top-5 bg-background px-3 py-1.5 text-[0.65rem] uppercase tracking-[0.26em] text-foreground">
+        <span className="absolute left-5 top-5 bg-background px-3 py-1.5 text-xs eyebrow text-foreground">
           {nextUp}
         </span>
       </div>
@@ -42,7 +42,7 @@ export function EventFeatured({ event, labels, nextUp }: EventFeaturedProps) {
             {event.day}
           </p>
           <div className="pb-1">
-            <p className="text-xs uppercase tracking-[0.24em] text-accent">
+            <p className="text-xs eyebrow text-accent">
               {event.monthLabel}
             </p>
             <p className="mt-1 text-sm capitalize text-muted">{event.weekday}</p>

@@ -132,7 +132,7 @@ export function ArtworkLightbox({
           </button>
         </div>
 
-        <div className="relative bg-[#1f1b16] p-4 sm:p-8">
+        <div className="relative bg-foreground p-4 sm:p-8">
           <div className="relative h-[60vh] w-full sm:h-[70vh]">
             <Image
               alt={artwork.title || "Artwork"}

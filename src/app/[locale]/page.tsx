@@ -40,7 +40,7 @@ function SectionHeader({
         {title}
       </h2>
       <Link
-        className="inline-flex shrink-0 items-center gap-2 text-xs uppercase tracking-[0.24em] text-accent transition hover:text-foreground"
+        className="inline-flex shrink-0 items-center gap-2 text-xs eyebrow text-accent transition hover:text-foreground"
         href={href}
       >
         {linkLabel}
@@ -89,10 +89,10 @@ export default async function HomePage({ params }: HomePageProps) {
       <Container className="py-20 md:py-28">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-7">
-            <p className="text-xs font-medium uppercase tracking-[0.32em] text-accent">
+            <p className="text-xs font-medium eyebrow text-accent">
               {t("home.aboutEyebrow")}
             </p>
-            <p className="mt-6 font-serif text-3xl leading-[1.2] md:text-[2.6rem]">
+            <p className="mt-6 font-serif text-3xl leading-snug md:text-4xl">
               {aboutPage?.homeSummary}
             </p>
           </div>
@@ -196,7 +196,7 @@ export default async function HomePage({ params }: HomePageProps) {
       <Container>
         <div className="grid gap-8 border border-line bg-surface p-8 sm:p-10 md:grid-cols-[1fr_auto] md:items-end md:p-14">
           <div>
-            <p className="text-xs font-medium uppercase tracking-[0.32em] text-accent">
+            <p className="text-xs font-medium eyebrow text-accent">
               {t("home.contactEyebrow")}
             </p>
             <h2 className="mt-5 max-w-2xl font-serif text-4xl font-medium leading-[1.05] md:text-6xl">

@@ -65,7 +65,7 @@ export default async function GalleryPage({ params }: GalleryPageProps) {
 
   return (
     <>
-      <section className="relative isolate flex min-h-[min(72svh,760px)] items-end overflow-hidden bg-foreground text-surface md:min-h-[min(86svh,960px)]">
+      <section className="surface-dark relative isolate flex min-h-[min(72svh,760px)] items-end overflow-hidden bg-foreground text-surface md:min-h-[min(86svh,960px)]">
         {gallery.heroImage ? (
           <Image
             alt=""
@@ -78,12 +78,12 @@ export default async function GalleryPage({ params }: GalleryPageProps) {
             src={gallery.heroImage}
           />
         ) : null}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#1f1b16]/90 via-[#1f1b16]/40 to-[#1f1b16]/10" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-foreground/90 via-foreground/40 to-foreground/10" />
 
         <Container className="pb-12 pt-28 md:pb-20">
           <nav
             aria-label="Breadcrumb"
-            className="mb-10 text-xs uppercase tracking-[0.24em] text-surface/70 motion-safe:animate-rise md:mb-16"
+            className="mb-10 text-xs eyebrow text-surface/70 motion-safe:animate-rise md:mb-16"
           >
             <Link className="transition hover:text-surface" href="/galleries">
               {t("gallery.breadcrumb")}
@@ -96,8 +96,8 @@ export default async function GalleryPage({ params }: GalleryPageProps) {
             </span>
           </nav>
 
-          <p className="flex items-center gap-4 text-xs font-medium uppercase tracking-[0.34em] text-[#e7d8c2] motion-safe:animate-rise [animation-delay:120ms]">
-            <span aria-hidden="true" className="h-px w-10 bg-[#e7d8c2]/70" />
+          <p className="flex items-center gap-4 text-xs font-medium eyebrow text-sand motion-safe:animate-rise [animation-delay:120ms]">
+            <span aria-hidden="true" className="h-px w-10 bg-sand/70" />
             {t("gallery.brand")}
           </p>
           <h1 className="mt-4 font-serif text-[clamp(3.75rem,15vw,11rem)] font-medium leading-[0.85] tracking-tight motion-safe:animate-rise [animation-delay:220ms]">
@@ -106,7 +106,7 @@ export default async function GalleryPage({ params }: GalleryPageProps) {
 
           <div className="mt-8 flex flex-col gap-4 motion-safe:animate-rise [animation-delay:340ms] md:mt-10 md:flex-row md:items-end md:justify-between md:gap-10">
             {gallery.tagline ? (
-              <p className="max-w-xl font-serif text-2xl italic leading-snug text-[#f3eadc] md:text-3xl">
+              <p className="max-w-xl font-serif text-2xl italic leading-snug text-linen md:text-3xl">
                 {gallery.tagline}
               </p>
             ) : null}
@@ -136,7 +136,7 @@ export default async function GalleryPage({ params }: GalleryPageProps) {
       <Container className="py-20 md:py-28">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-7">
-            <p className="text-xs font-medium uppercase tracking-[0.32em] text-accent">
+            <p className="text-xs font-medium eyebrow text-accent">
               {t("gallery.about")}
             </p>
             {gallery.intro ? (
@@ -158,7 +158,7 @@ export default async function GalleryPage({ params }: GalleryPageProps) {
               <dl className="grid grid-cols-2 gap-x-6 border-t border-line sm:grid-cols-3 lg:grid-cols-1">
                 {gallery.facts.map((fact) => (
                   <div className="border-b border-line py-5" key={fact.label}>
-                    <dt className="text-[0.68rem] uppercase tracking-[0.26em] text-muted">
+                    <dt className="text-xs eyebrow text-muted">
                       {fact.label}
                     </dt>
                     <dd className="mt-2 font-serif text-2xl leading-tight">
@@ -188,7 +188,7 @@ export default async function GalleryPage({ params }: GalleryPageProps) {
                 <dl className="mt-6 space-y-5 text-sm">
                   {gallery.address ? (
                     <div>
-                      <dt className="text-[0.68rem] uppercase tracking-[0.26em] text-muted">
+                      <dt className="text-xs eyebrow text-muted">
                         {t("gallery.address")}
                       </dt>
                       <dd className="mt-1.5 text-foreground">{gallery.address}</dd>
@@ -196,7 +196,7 @@ export default async function GalleryPage({ params }: GalleryPageProps) {
                   ) : null}
                   {gallery.openingHours ? (
                     <div>
-                      <dt className="text-[0.68rem] uppercase tracking-[0.26em] text-muted">
+                      <dt className="text-xs eyebrow text-muted">
                         {t("gallery.hours")}
                       </dt>
                       <dd className="mt-1.5 text-foreground">
@@ -206,7 +206,7 @@ export default async function GalleryPage({ params }: GalleryPageProps) {
                   ) : null}
                   {gallery.email ? (
                     <div>
-                      <dt className="text-[0.68rem] uppercase tracking-[0.26em] text-muted">
+                      <dt className="text-xs eyebrow text-muted">
                         {t("gallery.contact")}
                       </dt>
                       <dd className="mt-1.5">

@@ -11,7 +11,7 @@ function ArtistImage({ artist, sizes }: { artist: Artist; sizes: string }) {
   return artist.profileImage ? (
     <Image
       alt={artist.name}
-      className="object-cover transition duration-500 group-hover:scale-[1.03]"
+      className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
       fill
       sizes={sizes}
       src={artist.profileImage}
@@ -37,13 +37,13 @@ export function ArtistBento({ artists, cta }: ArtistBentoProps) {
         <ArtistImage artist={featured} sizes="(min-width: 1024px) 58vw, 100vw" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(31,27,22,0.08),rgba(31,27,22,0.76))]" />
         <div className="absolute inset-x-0 bottom-0 p-7 md:p-9">
-          <p className="mb-4 text-xs uppercase tracking-[0.3em] text-[#e7d8c2]">
+          <p className="mb-4 text-xs eyebrow text-sand">
             {cta}
           </p>
           <h3 className="max-w-xl font-serif text-5xl font-medium leading-none md:text-7xl">
             {featured.name}
           </h3>
-          <p className="mt-5 max-w-xl text-sm leading-7 text-[#f3eadc]">
+          <p className="mt-5 max-w-xl text-sm leading-7 text-linen">
             {typeof featured.bio === "string" ? featured.bio : ""}
           </p>
         </div>
@@ -61,7 +61,7 @@ export function ArtistBento({ artists, cta }: ArtistBentoProps) {
               <ArtistImage artist={artist} sizes="(min-width: 1024px) 22vw, 50vw" />
             </div>
             <div className="flex min-h-64 flex-col justify-between p-6">
-              <p className="text-xs uppercase tracking-[0.26em] text-accent">
+              <p className="text-xs eyebrow text-accent">
                 {cta}
               </p>
               <div>

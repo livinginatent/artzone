@@ -27,17 +27,17 @@ export function HomeSymposiums({
   if (!latest) return null;
 
   return (
-    <section className="bg-foreground py-20 text-surface md:py-28">
+    <section className="surface-dark bg-foreground py-20 text-surface md:py-28">
       <Container>
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
             <h2 className="font-serif text-5xl font-medium leading-none md:text-7xl">
               {title}
             </h2>
-            <p className="mt-5 text-lg leading-8 text-[#e7d8c2]/85">{intro}</p>
+            <p className="mt-5 text-lg leading-8 text-sand/85">{intro}</p>
           </div>
           <Link
-            className="inline-flex shrink-0 items-center gap-2 text-xs uppercase tracking-[0.24em] text-[#e7d8c2] transition hover:text-surface"
+            className="inline-flex shrink-0 items-center gap-2 text-xs eyebrow text-sand transition hover:text-surface"
             href="/symposiums"
           >
             {linkLabel}
@@ -47,21 +47,21 @@ export function HomeSymposiums({
 
         <div className="mt-12 grid gap-12 md:mt-16 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
           <Link className="group block" href={`/symposiums/${latest.slug}`}>
-            <div className="relative aspect-[3/4] overflow-hidden bg-[#2b251f]">
+            <div className="relative aspect-[3/4] overflow-hidden bg-ink-raised">
               {latest.coverImage ? (
                 <Image
                   alt=""
-                  className="object-cover opacity-90 transition duration-[1.2s] ease-out group-hover:scale-[1.04] group-hover:opacity-100"
+                  className="object-cover opacity-90 transition-[transform,opacity] duration-300 ease-out group-hover:scale-[1.03] group-hover:opacity-100"
                   fill
                   sizes="(min-width: 1024px) 55vw, 100vw"
                   src={latest.coverImage}
                 />
               ) : null}
-              <span className="absolute left-5 top-5 bg-surface px-3 py-1.5 text-[0.65rem] uppercase tracking-[0.26em] text-foreground">
+              <span className="absolute left-5 top-5 bg-surface px-3 py-1.5 text-xs eyebrow text-foreground">
                 {latestLabel}
               </span>
             </div>
-            <p className="mt-6 text-xs uppercase tracking-[0.26em] text-[#c9a68b]">
+            <p className="mt-6 text-xs eyebrow text-tan">
               {year(latest)} · {latest.location}
             </p>
             <h3 className="mt-3 font-serif text-4xl font-medium leading-none md:text-5xl">
@@ -80,7 +80,7 @@ export function HomeSymposiums({
                     className="group grid grid-cols-[4.5rem_1fr_auto] items-baseline gap-4 border-t border-surface/15 py-6 transition hover:bg-surface/[0.03] md:grid-cols-[5.5rem_1fr_auto]"
                     href={`/symposiums/${symposium.slug}`}
                   >
-                    <span className="font-serif text-2xl italic text-[#c9a68b] md:text-3xl">
+                    <span className="font-serif text-2xl italic text-tan md:text-3xl">
                       {year(symposium)}
                     </span>
                     <span>

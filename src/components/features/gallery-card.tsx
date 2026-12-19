@@ -20,14 +20,14 @@ export function GalleryCard({ brand, cta, gallery, index }: GalleryCardProps) {
           <Image
             alt=""
             blurDataURL={gallery.heroLqip}
-            className="object-cover transition duration-[1.2s] ease-out group-hover:scale-[1.05]"
+            className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
             fill
             placeholder={gallery.heroLqip ? "blur" : "empty"}
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             src={gallery.heroImage}
           />
         ) : null}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1f1b16]/85 via-[#1f1b16]/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/20 to-transparent" />
 
         {typeof index === "number" ? (
           <span className="absolute left-5 top-5 font-serif text-lg italic text-surface/80">
@@ -36,7 +36,7 @@ export function GalleryCard({ brand, cta, gallery, index }: GalleryCardProps) {
         ) : null}
 
         <div className="absolute inset-x-0 bottom-0 p-6 text-surface sm:p-7">
-          <p className="text-[0.68rem] uppercase tracking-[0.32em] text-[#e7d8c2]">
+          <p className="text-xs eyebrow text-sand">
             {brand}
           </p>
           <h3 className="mt-2 font-serif text-4xl font-medium leading-none sm:text-5xl">
@@ -53,7 +53,7 @@ export function GalleryCard({ brand, cta, gallery, index }: GalleryCardProps) {
           {gallery.tagline}
         </p>
       ) : null}
-      <span className="mt-3 inline-flex items-center gap-2 text-xs uppercase tracking-[0.24em] text-accent">
+      <span className="mt-3 inline-flex items-center gap-2 text-xs eyebrow text-accent">
         {cta}
         <span
           aria-hidden="true"

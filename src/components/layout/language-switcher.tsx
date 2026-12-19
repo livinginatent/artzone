@@ -16,7 +16,7 @@ export function LanguageSwitcher() {
         return (
           <Link
             aria-current={isActive ? "true" : undefined}
-            className={`rounded-full px-3 py-2 uppercase tracking-[0.22em] transition ${
+            className={`rounded-full px-3 py-2 eyebrow transition ${
               isActive
                 ? "bg-foreground text-background"
                 : "text-muted hover:text-foreground"

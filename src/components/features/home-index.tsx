@@ -32,7 +32,7 @@ export function HomeIndex({ items, label }: HomeIndexProps) {
             <span className="block font-serif text-2xl font-medium leading-none sm:text-3xl">
               {item.title}
             </span>
-            <span className="mt-3 block text-sm leading-6 text-muted">{item.text}</span>
+            <span className="mt-3 block min-h-12 text-sm leading-6 text-muted">{item.text}</span>
           </span>
         </Link>
       ))}

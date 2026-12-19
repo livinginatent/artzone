@@ -95,7 +95,7 @@ export function GalleryCollection({
         <h2 className="font-serif text-4xl font-medium leading-none md:text-6xl">
           {heading}
         </h2>
-        <p className="shrink-0 text-xs uppercase tracking-[0.22em] text-muted">
+        <p className="shrink-0 text-xs eyebrow text-muted">
           {worksLabel}
         </p>
       </div>
@@ -143,19 +143,19 @@ export function GalleryCollection({
                   <Image
                     alt={artwork.title || "Artwork"}
                     blurDataURL={artwork.lqip}
-                    className={`${fit} transition duration-700 group-hover:scale-[1.03]`}
+                    className={`${fit} transition-transform duration-300 ease-out group-hover:scale-[1.03]`}
                     fill
                     placeholder={artwork.lqip ? "blur" : "empty"}
                     sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                     src={artwork.image!}
                   />
-                  <span className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/60 to-transparent opacity-80 transition duration-300 group-hover:opacity-100" />
-                  <span className="pointer-events-none absolute right-4 top-4 bg-background/90 px-3 py-1.5 text-[0.68rem] uppercase tracking-[0.22em] text-foreground opacity-0 transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                  <span className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-foreground/60 to-transparent opacity-80 transition duration-300 group-hover:opacity-100" />
+                  <span className="pointer-events-none absolute right-4 top-4 bg-background/90 px-3 py-1.5 text-xs eyebrow text-foreground opacity-0 transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
                     {enlargeLabel}
                   </span>
                 </button>
-                <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end gap-3 p-4 text-left text-white md:p-5">
-                  <span className="font-serif text-lg italic text-white/80">
+                <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end gap-3 p-4 text-left text-surface md:p-5">
+                  <span className="font-serif text-lg italic text-surface/80">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <span className="min-w-0">
@@ -165,7 +165,7 @@ export function GalleryCollection({
                       </span>
                     ) : null}
                     {details.length > 0 ? (
-                      <span className="mt-0.5 block truncate text-xs text-white/75">
+                      <span className="mt-0.5 block truncate text-xs text-surface/75">
                         {details.join(" · ")}
                       </span>
                     ) : null}

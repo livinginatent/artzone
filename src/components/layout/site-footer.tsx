@@ -22,7 +22,7 @@ export async function SiteFooter() {
           </div>
 
           <div>
-            <h2 className="text-xs uppercase tracking-[0.28em] text-muted">
+            <h2 className="text-xs eyebrow text-muted">
               {t("footer.navigation")}
             </h2>
             <nav
@@ -43,7 +43,7 @@ export async function SiteFooter() {
 
           <div className="flex flex-col justify-between gap-6 sm:col-span-2 lg:col-span-1 lg:items-end lg:text-right">
             <div>
-              <h2 className="text-xs uppercase tracking-[0.28em] text-muted">
+              <h2 className="text-xs eyebrow text-muted">
                 {t("footer.contact")}
               </h2>
               <a

@@ -69,7 +69,7 @@ export default async function SymposiumPage({ params }: SymposiumPageProps) {
   return (
     <Container className="py-16 md:py-24">
       <Link
-        className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.24em] text-muted transition hover:text-accent"
+        className="inline-flex items-center gap-2 text-xs eyebrow text-muted transition hover:text-accent"
         href="/symposiums"
       >
         <span aria-hidden="true">←</span>
@@ -96,7 +96,7 @@ export default async function SymposiumPage({ params }: SymposiumPageProps) {
 
           {participants.length > 0 ? (
             <div className={symposium.coverImage ? "mt-10" : ""}>
-              <h2 className="text-xs font-medium uppercase tracking-[0.28em] text-accent">
+              <h2 className="text-xs font-medium eyebrow text-accent">
                 {t("artists")}
               </h2>
               <ul className="mt-5 grid grid-cols-1 gap-x-6 border-t border-line sm:grid-cols-2">
@@ -120,7 +120,7 @@ export default async function SymposiumPage({ params }: SymposiumPageProps) {
         </aside>
 
         <article className="lg:col-span-7">
-          <p className="text-xs font-medium uppercase tracking-[0.28em] text-accent">
+          <p className="text-xs font-medium eyebrow text-accent">
             {dates}
           </p>
           <h1 className="mt-5 font-serif text-4xl font-medium leading-[1.05] text-foreground md:text-6xl">
@@ -138,7 +138,7 @@ export default async function SymposiumPage({ params }: SymposiumPageProps) {
 
           {symposium.links.length > 0 ? (
             <div className="mt-14 border-t border-line pt-8">
-              <h2 className="text-xs font-medium uppercase tracking-[0.28em] text-accent">
+              <h2 className="text-xs font-medium eyebrow text-accent">
                 {t("press")}
               </h2>
               <ul className="mt-4 space-y-2">

@@ -24,7 +24,7 @@ export function EventCategoryTag({
   if (!event.category) return null;
 
   return (
-    <span className="inline-flex border border-accent/40 px-2.5 py-1 text-[0.65rem] uppercase tracking-[0.22em] text-accent">
+    <span className="inline-flex border border-accent/40 px-2.5 py-1 text-xs eyebrow text-accent">
       {labels.categories[event.category] ?? event.category}
     </span>
   );
@@ -59,7 +59,7 @@ export function EventRow({ event, labels, variant = "full" }: EventRowProps) {
         <p className="font-serif text-5xl font-medium leading-none md:text-6xl">
           {event.day}
         </p>
-        <p className="mt-2 text-xs uppercase tracking-[0.22em] text-muted">
+        <p className="mt-2 text-xs eyebrow text-muted">
           {event.monthShort}
         </p>
         <p className="mt-1 hidden text-xs text-muted sm:block">{event.weekday}</p>

@@ -8,7 +8,7 @@ export function SectionHeading({ eyebrow, title, intro }: SectionHeadingProps) {
   return (
     <div className="max-w-3xl">
       {eyebrow ? (
-        <p className="mb-4 text-xs font-medium uppercase tracking-[0.32em] text-accent">
+        <p className="mb-4 text-xs font-medium eyebrow text-accent">
           {eyebrow}
         </p>
       ) : null}

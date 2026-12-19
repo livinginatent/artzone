@@ -72,7 +72,7 @@ export default async function EventsPage({ params }: EventsPageProps) {
 
       {past.length > 0 ? (
         <section className="mt-20 md:mt-24">
-          <h2 className="border-b border-foreground pb-3 text-xs font-medium uppercase tracking-[0.3em] text-muted">
+          <h2 className="border-b border-foreground pb-3 text-xs font-medium eyebrow text-muted">
             {t("events.past")}
           </h2>
           {past.map((event) => (
